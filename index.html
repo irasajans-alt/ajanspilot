@@ -1,0 +1,815 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>AjansPilot | Dijital Ajans</title><style>
+*{box-sizing:border-box}body{margin:0;font:15px system-ui,sans-serif;background:#f3f5f3;color:#18322c}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5a63b;outline-offset:2px}aside{position:fixed;inset:0 auto 0 0;width:238px;background:#122d27;color:#fff;padding:25px 16px;display:flex;flex-direction:column;gap:8px}.logo{font-size:25px;font-weight:800;letter-spacing:-1px;padding:4px 12px 24px}.logo small{display:block;font-size:11px;letter-spacing:2px;color:#94b9ac;margin-top:5px}nav{display:grid;gap:6px}nav button{border:0;background:transparent;color:#bcd2ca;text-align:left;padding:13px;border-radius:10px;font-weight:600}nav button.active,nav button:hover{background:#285045;color:white}.foot{margin-top:auto;color:#9bb8ad;font-size:12px;padding:12px}main{margin-left:238px;padding:26px 36px;max-width:1500px}header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}header select{max-width:250px}h1{font-size:32px;letter-spacing:-1.2px;margin:0 0 8px}h2{font-size:21px;margin:0 0 16px}h3{margin:0 0 8px}p{line-height:1.6;margin:8px 0;color:#52675f}.muted{font-size:13px;color:#687b72}.tag{display:inline-block;background:#e9efe9;color:#426052;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}.hero{padding:30px;background:#173d32;border-radius:20px;color:white;margin-bottom:24px}.hero p{color:#bfd5c8}.hero h1{max-width:650px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:white;border:1px solid #dfe7e1;border-radius:15px;padding:22px;min-width:0}.card.action{cursor:pointer;text-align:left;color:inherit}.card.action:hover{border-color:#26936e;transform:translateY(-1px)}.symbol{font-size:28px;display:block;margin-bottom:12px}.stat{font-size:32px;font-weight:800;display:block}.section{margin-top:25px}.btn{background:#167352;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:700}.btn:hover{background:#10573f}.secondary{background:#e7efe9;color:#23513d}.secondary:hover{background:#d5e6da}.danger{background:#fbe9e6;color:#963e32}.danger:hover{background:#f7d2cc}.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.between{justify-content:space-between}label{display:block;font-weight:650;margin:13px 0 6px}input,select,textarea{width:100%;border:1px solid #cddbd0;background:white;border-radius:9px;padding:11px;color:#18322c}input[type=checkbox]{width:auto;accent-color:#167352}textarea{min-height:110px;resize:vertical}.notice{background:#fff5da;border:1px solid #ead6a1;padding:13px 16px;border-radius:10px;color:#72531a;margin:12px 0;font-size:13px;line-height:1.5}.task{padding:14px 0;border-bottom:1px solid #edf1ed;display:flex;gap:13px;align-items:flex-start}.task:last-child{border:0}.task input{margin-top:5px}.task strong{display:block}.task details{margin-top:8px}.task summary{cursor:pointer;color:#167352;font-size:13px;font-weight:700}canvas{width:100%;height:auto;border-radius:12px;background:#f5e9d4;display:block}.preview{position:sticky;top:20px;align-self:start}.bar{height:8px;background:#e2ebe4;border-radius:8px;overflow:hidden}.bar div{height:100%;background:#26946b}.toast{position:fixed;bottom:20px;right:20px;background:#163e30;color:white;padding:14px 20px;border-radius:10px;z-index:10;box-shadow:0 5px 25px #0002}.empty{padding:25px;text-align:center;color:#697c70}.pill{padding:4px 9px;border-radius:8px;background:#edf2ee;font-size:12px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:12px 8px;text-align:left;border-bottom:1px solid #edf1ed}th{color:#607268;font-size:12px}a{color:#176f50}pre{white-space:pre-wrap;word-break:break-word} @media(max-width:760px){aside{position:static;width:auto;padding:12px;gap:0}.logo{padding:4px 6px 12px;font-size:22px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:10px}.foot{display:none}main{margin:0;padding:18px}header{margin-bottom:20px;align-items:flex-start}header select{max-width:160px}.grid,.two{grid-template-columns:1fr}.hero{padding:22px}h1{font-size:26px}.preview{position:static}.card{padding:17px}}
+
+body{background:#f6f7fb;color:#20243a}aside{background:#15182b;width:250px}main{margin-left:250px}nav button{color:#b9bfd7}nav button.active,nav button:hover{background:#34325b}.logo span{color:#a99cff!important}.logo small,.foot{color:#a9aac2}.hero{background:linear-gradient(115deg,#30275e,#6350c5);padding:35px}.hero p{color:#e4dfff}.btn{background:#6551cc}.btn:hover{background:#4d3ab3}.secondary{background:#ede9ff;color:#5141a1}.secondary:hover{background:#e0d9ff}.tag,.pill{background:#eeebff;color:#5141a1}.card{border-color:#e4e5ef;box-shadow:0 3px 12px #28234b08}.card.action:hover{border-color:#8e7cf0}.bar div{background:#7660df}input,select,textarea{border-color:#dcddea;color:#24243a}.symbol{color:#6551cc}.wizard{max-width:760px;margin:25px auto}.steps{display:flex;gap:8px;margin:20px 0}.steps span{flex:1;height:5px;background:#e4e4ef;border-radius:6px}.steps .on{background:#6551cc}.platform{border:1px solid #e4e5ef;border-radius:12px;padding:16px;margin:10px 0}.metric{font-size:27px;font-weight:750}.brandmark{display:inline-block;background:#6551cc;color:white;border-radius:9px;padding:6px 10px;margin-right:7px}.demo-banner{background:#fff3d9;border:1px solid #f0ddb0;padding:10px 15px;border-radius:10px;margin-bottom:16px;font-size:13px;color:#775719}@media(max-width:760px){aside{width:auto}main{margin:0;padding:16px}.hero{padding:24px}.wizard{margin:10px auto}nav{padding-bottom:5px}}
+:root{color-scheme:light;--accent:#5140bb;--border:#dedff0;--surface:#fff;--ink:#23263e}
+body{background:#f5f6fb;color:var(--ink);overflow-wrap:break-word}
+aside{overflow-y:auto;background:#171a31;inset:auto;top:0;left:0;bottom:0}
+nav button,.btn{min-height:44px}
+nav button[aria-current]{box-shadow:inset 3px 0 #c2b6ff}
+main{padding:28px 36px 60px}
+header{padding:14px 18px;border:1px solid var(--border);border-radius:16px;background:var(--surface);margin-bottom:16px}
+.hero{background:linear-gradient(115deg,#242049,#493ba8);border-radius:22px}
+.hero .btn{background:#fff;color:#382d86;margin-top:8px}
+.hero .secondary{background:#ded7ff;color:#382d86}
+.card{border-color:var(--border);border-radius:16px;box-shadow:0 3px 14px rgba(40,35,75,.06)}
+.btn{background:var(--accent);display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.btn.secondary{background:#ece9ff;color:#42338c}
+.btn.danger{background:#fbe9e6;color:#963e32}
+.btn:focus,nav button:focus,a:focus,summary:focus{outline:2px solid #aa790c;outline-offset:2px}
+input,select,textarea{font-size:16px;min-width:0;min-height:44px}
+input[type="checkbox"]{min-height:0;width:19px;height:19px;flex:0 0 auto}
+input[type="file"]{max-width:100%}
+input[type="color"]{max-width:85px;padding:5px}
+#app:focus{outline:none}
+.instructions{padding-inline-start:22px;line-height:1.6}
+.instructions li+li{margin-top:10px}
+.toast{left:auto;max-width:calc(100% - 32px);bottom:20px;bottom:calc(20px + env(safe-area-inset-bottom))}
+pre{overflow-wrap:anywhere}
+@media(max-width:960px){
+  aside{position:static;width:auto;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top))}
+  main{margin:0;padding:16px 16px 40px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .logo{padding:4px 2px 10px}
+  nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;gap:4px}
+  nav button{font-size:13px;text-align:center;white-space:normal;padding:8px 4px}
+  .foot{display:none}
+}
+@media(max-width:600px){
+  nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid,.two{grid-template-columns:1fr}
+  header{display:grid;gap:8px}
+  header select{max-width:none}
+  .preview{position:static}
+  .hero{padding:22px}
+}
+:root{color-scheme:dark;--accent:#245bdf;--border:#26334a;--surface:#121a29;--ink:#eef4ff;--muted:#aab9d0;--blue:#78acff}
+body{background:#090e17;color:var(--ink)}
+aside{background:#0c131f;border-right:1px solid var(--border)}
+.logo span{color:var(--blue)!important}
+.logo small,.foot,nav button{color:var(--muted)}
+nav button.active,nav button:hover{background:#172d50;color:#f2f7ff}
+nav button[aria-current]{box-shadow:inset 3px 0 #75aaff}
+header,.card,.platform{background:var(--surface);border-color:var(--border)}
+.card{box-shadow:0 8px 28px #0003}
+.card.action:hover{border-color:#6da8ff}
+.hero{background:linear-gradient(120deg,#111e36,#153d83);border:1px solid #315d99}
+.hero p,p,.muted,.empty{color:var(--muted)}
+.tag,.pill,.btn.secondary,.hero .secondary{background:#1b3153;color:#d7e8ff}
+.hero .btn{background:#dceaff;color:#142d57}
+.hero .btn.secondary{background:#203f6b;color:#eff6ff}
+.btn:hover{filter:brightness(1.13);background:#2866ee}
+.btn.danger{background:#452334;color:#ffd3de}
+input,select,textarea{background:#0c1422;border-color:#344764;color:var(--ink)}
+input::placeholder,textarea::placeholder{color:#8f9fba}
+input[type=checkbox]{accent-color:var(--accent)}
+a,.symbol,.task summary{color:var(--blue)}
+.task,td,th{border-color:var(--border)}
+th{color:var(--muted)}
+.notice,.demo-banner{background:#142238;border-color:#2c466c;color:#c1d7fa}
+.toast{background:#173357;color:white}
+.steps span,.bar,.report-track{background:#26354e}
+.steps .on,.bar div{background:#669dff}
+.btn:focus,nav button:focus,a:focus,summary:focus,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #8abaff;outline-offset:2px}
+.report-grid{align-items:start}
+.report-chart{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:16px}
+.report-label{display:flex;justify-content:space-between;align-items:baseline;gap:6px 14px;flex-wrap:wrap;margin-bottom:8px}
+.report-label strong{font-variant-numeric:tabular-nums}
+.report-track{height:12px;border-radius:6px;overflow:hidden}
+.report-fill{display:block;height:100%;border-radius:6px;background:#699fff}
+.report-fill.income{background:#4bc8ed}
+.report-fill.draft{background:#7e9bd0}
+.report-kpis{margin-top:18px}
+.report-kpis .metric{font-variant-numeric:tabular-nums}
+@media(max-width:760px){aside{border-right:0;border-bottom:1px solid var(--border)}}
+[hidden]{display:none!important}
+body.locked aside,body.locked main{display:none}
+.assist-btn{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom));z-index:20;border:0;border-radius:99px;padding:14px 20px;background:var(--accent);color:#fff;font-weight:700;box-shadow:0 8px 24px #0006}
+.assist-panel{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:21;width:min(370px,calc(100% - 24px));height:min(520px,calc(100dvh - 120px));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--border);border-radius:18px;box-shadow:0 16px 48px #0008;overflow:hidden}
+.assist-head{display:flex;justify-content:space-between;align-items:center;padding:10px 16px;border-bottom:1px solid var(--border)}
+.assist-log{flex:1;overflow-y:auto;padding:14px;display:grid;gap:10px;align-content:start}
+.msg{padding:10px 13px;border-radius:14px;line-height:1.5;font-size:14px;max-width:92%}
+.msg.bot{background:#172d50;justify-self:start}.msg.me{background:var(--accent);color:#fff;justify-self:end}
+.msg .line{margin-top:8px;gap:6px}.msg .btn{min-height:34px;padding:6px 10px;font-size:13px}
+.assist-form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--border)}
+.assist-note{font-size:11px;color:var(--muted);padding:0 12px 8px;margin:0}
+body.locked #assist{display:none}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
+.roadmap{display:grid;gap:8px;margin:10px 0}.roadmap div{padding:10px 12px;border:1px solid var(--border);border-radius:10px}.roadmap .now{border-color:#669dff;background:#132744}
+@media(max-width:600px){.assist-btn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}.assist-panel{right:12px}}
+
+#auth{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.auth-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:30px 26px;box-shadow:0 12px 40px #0005}
+.auth-card .logo{padding:0 0 18px;font-size:27px}
+.auth-card form .btn{width:100%;margin-top:18px}
+.auth-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:16px}
+.linkbtn{background:none;border:0;padding:6px 0;color:var(--blue);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.auth-msg{border-radius:10px;padding:11px 14px;margin:14px 0 0;font-size:14px;line-height:1.5}
+.auth-msg.err{background:#452334;color:#ffd3de;border:1px solid #6b3248}
+.auth-msg.ok{background:#12352c;color:#c9f5e3;border:1px solid #23614f}
+.account{display:grid;gap:8px;margin-top:10px}
+.account span{overflow-wrap:anywhere;color:#dfe9fb}
+.account .btn{min-height:38px;padding:8px 12px;font-size:13px}
+nav button{overflow-wrap:normal;word-break:normal;hyphens:manual}
+</style></head><body><aside><div class="logo">AjansPilot<span style="color:#77d3a4">.</span><small>AI PAZARLAMA STÜDYOSU</small></div><nav id="nav" aria-label="Ana menü"></nav><div class="foot"><span id="footInfo">Sürüm 4.0 · Demo çalışma alanı</span><br>Gerçek reklam harcaması yapmaz.<div class="account" id="account" hidden><span id="accountEmail"></span><button class="btn secondary" id="logout" type="button">Çıkış yap</button></div></div></aside><main><header><div><span class="tag">ÇALIŞMA ALANI</span><p class="muted" style="margin:4px 0 0">İşletmenizi tek yerden yönetin.</p></div><select id="switcher" aria-label="İşletme seç"></select></header><div class="demo-banner" id="storageBanner">Demo sürümü · Veriler tarayıcıda saklanır. Gerçek reklam yayınlanmaz.</div><div id="app" tabindex="-1"></div><noscript>AjansPilot için JavaScript’i etkinleştirin.</noscript></main><div id="auth" hidden></div><script>
+'use strict';
+// ── Supabase ayarları: Supabase panelinde Project Settings → API (Data API) sayfasından kopyalayın.
+// Project URL ve "anon public" anahtarı tarayıcıda görünmek üzere tasarlanmıştır; "service_role" anahtarını ASLA buraya yazmayın.
+const SUPABASE_URL='https://psolkxazzvdwngakcanu.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_bh_LUse0pUZmjrNH4t_dag_tu43XVa4';
+const cloud={on:Boolean(SUPABASE_URL&&SUPABASE_ANON_KEY),sb:null,user:null,timer:null,pending:false,started:false};
+const GOALS=['WhatsApp mesajı','Web sitesi ziyareti / satış','Telefon araması','Randevu / rezervasyon','Form ile müşteri adayı','Instagram profil ziyareti','Marka bilinirliği'];
+const CTA={'WhatsApp mesajı':'Bilgi için WhatsApp’tan yazın','Web sitesi ziyareti / satış':'Detaylar web sitemizde','Telefon araması':'Hemen arayın','Randevu / rezervasyon':'Randevunuzu şimdi alın','Form ile müşteri adayı':'Formu doldurun, sizi arayalım','Instagram profil ziyareti':'Profilimizi takip edin','Marka bilinirliği':'Bizi takip edin'};
+const SECTORS={
+'Restoran & Kafe':{ideas:['Günün menüsünden bir tabağı yakın çekimle göster','Mutfakta hazırlık anını çek','Bir müşteri yorumunu paylaş','Mekânın 15 saniyelik turu','Haftanın kampanyasını duyur','Ekibinden birini tanıt','Rezervasyon ve paket servis sorularını yanıtla'],faq:['Rezervasyon nasıl yapılır?','Paket servis var mı?','Çalışma saatleri nedir?'],kw:['{city} restoran','{offer} {city}','{city} paket servis']},
+'Güzellik & Kuaför':{ideas:['Önce / sonra dönüşüm videosu','Uygulama sürecini hızlandırılmış göster','Müşteri yorumu paylaş (izinli)','Sezonun trend modelini göster','Bakım ipucu ver','Ekibi ve salonu tanıt','Randevu ve fiyat sorularını yanıtla'],faq:['Randevu nasıl alınır?','İşlem ne kadar sürer?','Hangi ürünler kullanılıyor?'],kw:['{city} kuaför','{offer} {city}','{city} güzellik salonu']},
+'Sağlık & Klinik':{ideas:['Sık sorulan bir soruyu uzman yanıtlasın','Kliniği ve hijyen önlemlerini tanıt','Tedavi sürecini adım adım anlat','Uzman kadroyu tanıt','Koruyucu sağlık ipucu ver','Hasta deneyimi paylaş (izinli, kişisel veri olmadan)','Randevu ve ulaşım bilgisini paylaş'],faq:['Randevu nasıl alınır?','Hangi sigortalarla anlaşma var?','Muayene ne kadar sürer?'],kw:['{city} {offer}','{city} klinik','{offer} randevu'],note:'Sağlık reklamlarında iddialı vaatlerden kaçının; Meta ve Sağlık Bakanlığı kurallarına uyun.'},
+'Eğitim & Kurs':{ideas:['Bir dersten 30 saniyelik kesit paylaş','Öğrenci başarı hikâyesi anlat','Eğitmeni tanıt','Mini ders veya ipucu ver','Kayıt dönemini duyur','Sınıf ve ortam turu','Ücret ve program sorularını yanıtla'],faq:['Kayıt nasıl yapılır?','Dersler online mı yüz yüze mi?','Sertifika veriliyor mu?'],kw:['{city} {offer}','{offer} kursu','{city} kurs merkezi']},
+'Emlak':{ideas:['Yeni portföyün video turu','Bölgeyi tanıt (okul, ulaşım, market)','Alım-satım sürecini anlat','Müşteri teslim anını paylaş','Piyasa yorumu yap','Kiralama ipuçları ver','Kredi ve tapu sorularını yanıtla'],faq:['Ev değerlemesi yapıyor musunuz?','Komisyon oranı nedir?','Kredi sürecinde yardımcı oluyor musunuz?'],kw:['{city} satılık daire','{city} kiralık ev','{city} emlak ofisi']},
+'Otomotiv':{ideas:['Servise gelen bir aracın önce / sonra hâli','Bakım ipucu ver','Yeni gelen aracı tanıt','Ustayı ve ekibi tanıt','Kampanyalı bakım paketini duyur','Müşteri teslim anını paylaş','Fiyat ve randevu sorularını yanıtla'],faq:['Randevu nasıl alınır?','Garanti veriyor musunuz?','İşlem ne kadar sürer?'],kw:['{city} oto servis','{offer} {city}','{offer} fiyatları']},
+'Mağaza & E-ticaret':{ideas:['Yeni gelen ürünü yakın çekimle göster','Ürünün kullanımını göster','Müşteri yorumu paylaş','Kombin veya kullanım önerisi ver','Kampanya ya da indirimi duyur','Paketleme ve kargo hazırlığını göster','İade, kargo ve ödeme sorularını yanıtla'],faq:['Kargo ne kadar sürer?','İade nasıl yapılır?','Hangi ödeme yöntemleri var?'],kw:['{offer} satın al','{offer} fiyatları','{offer} online']},
+'Ev & Teknik Hizmetler':{ideas:['Önce / sonra iş videosu','Bir sorunun nasıl çözüldüğünü anlat','Ekibi ve ekipmanı tanıt','Müşteri yorumu paylaş','Mevsimsel bakım ipucu ver','Hizmet bölgeni duyur','Fiyat ve randevu sorularını yanıtla'],faq:['Hangi bölgelere hizmet veriyorsunuz?','Ücretsiz keşif var mı?','Garanti veriyor musunuz?'],kw:['{city} {offer}','{offer} fiyatları','{city} acil {offer}']},
+'Spor & Fitness':{ideas:['Kısa antrenman videosu','Üye dönüşüm hikâyesi (izinli)','Eğitmeni tanıt','Beslenme ipucu ver','Salon turu','Deneme dersi kampanyasını duyur','Üyelik ve program sorularını yanıtla'],faq:['Deneme dersi var mı?','Üyelik ücretleri nedir?','Kişisel antrenör var mı?'],kw:['{city} spor salonu','{offer} {city}','{city} fitness']},
+'Turizm & Konaklama':{ideas:['Oda veya tesis turu','Çevredeki gezilecek yerleri göster','Misafir yorumu paylaş','Kahvaltı veya hizmet detaylarını göster','Erken rezervasyon kampanyasını duyur','Ekibi tanıt','Rezervasyon ve iptal sorularını yanıtla'],faq:['Rezervasyon nasıl yapılır?','İptal koşulları nedir?','Otopark var mı?'],kw:['{city} otel','{city} konaklama','{offer} {city}']},
+'Hukuk & Danışmanlık':{ideas:['Sık sorulan bir soruyu 30 saniyede yanıtla','Yeni bir düzenlemeyi sade anlat','Uzmanı tanıt','Sürecin nasıl işlediğini adım adım anlat','Kontrol listesi paylaş','Örnek bir süreci gizliliğe uyarak anlat','Ön görüşme ve ücret sorularını yanıtla'],faq:['Ön görüşme ücretli mi?','Süreç ne kadar sürer?','Online görüşme yapıyor musunuz?'],kw:['{city} {offer}','{offer} danışmanlık','{city} danışman'],note:'Avukatlık gibi meslek kurallarıyla sınırlı alanlarda reklam yerine bilgilendirici içerik kullanın.'},
+'Diğer':{ideas:['İşinizi kısa bir videoyla tanıtın','Bir müşteri sorusunu yanıtlayın','Ekibinizi tanıtın','Müşteri yorumu paylaşın','Kampanya veya teklif duyurun','Perde arkasını gösterin','Haftanın en çok sorulan sorusunu yanıtlayın'],faq:['Nasıl iletişime geçebilirim?','Çalışma saatleriniz nedir?','Hangi bölgelere hizmet veriyorsunuz?'],kw:['{city} {offer}','{offer} fiyatları','{offer} hizmeti']}
+};
+const sec=c=>SECTORS[c.sector]||SECTORS['Diğer'];
+const ctaText=c=>CTA[c.goal]||'Bize ulaşın';
+const sectorOptions=sel=>'<option value="">Sektör seçin</option>'+(sel&&!SECTORS[sel]?`<option selected>${esc(sel)}</option>`:'')+Object.keys(SECTORS).map(k=>`<option ${k===sel?'selected':''}>${k}</option>`).join('');
+const goalOptions=sel=>GOALS.map(g=>`<option ${g===sel?'selected':''}>${g}</option>`).join('');
+const tagify=t=>'#'+String(t||'').replace(/[^A-Za-z0-9À-ÖØ-öø-ÿĀ-ſ]/g,'');
+
+const $=s=>document.querySelector(s);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const money=n=>Number(n).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);const seed={selected:'demo',clients:[{id:'demo',name:'İşletmem',sector:'',product:'',city:'',color:'#245bdf',goal:'WhatsApp mesajı',done:{},checks:[],posts:[],ads:[]}]};let state;try{state=restore(JSON.parse(localStorage.getItem('ajanspilot-v1')))}catch{state=restore(null)}let page='home',photo=null;const client=()=>state.clients.find(c=>c.id===state.selected)||state.clients[0];function save(){
+  if(cloud.user){scheduleSync();return true;}
+  try{
+    localStorage.setItem('ajanspilot-v1',JSON.stringify(state));
+    return true;
+  }catch(error){
+    toast('Bu değişiklik yalnızca bu oturumda tutuluyor. Tarayıcı depolaması kullanılamıyor.');
+    return false;
+  }
+}
+function toast(t){document.querySelectorAll('.toast').forEach(old=>old.remove());let e=document.createElement('div');e.className='toast';e.setAttribute('role','status');e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}const routes=[['home','⌂','Ana sayfa'],['setup','◈','Hızlı başlangıç'],['strategy','↗','AI strateji'],['brain','◈','Reklam beyni'],['post','✦','Post hazırla'],['ad','↗','Reklam ver'],['audiences','◎','Hedef Kitleler'],['seo','⌕','SEO ve site'],['mentor','◎','Dijital mentor'],['connect','⚙','Hesap bağlantısı'],['reports','▥','Raporlar'],['clients','▤','Müşteriler']];function routeFromHash(){
+  const id=location.hash.slice(1);
+  return routes.some(route=>route[0]===id)?id:'home';
+}
+function showRoute(p){
+  if(!cloud.started)return;
+  page=p;
+  photo=null;
+  render();
+  window.scrollTo(0,0);
+  $('#app').focus();
+}
+function go(p){
+  if(p!==routeFromHash()) history.pushState(null,'','#'+p);
+  showRoute(p);
+}
+window.addEventListener('hashchange',()=>showRoute(routeFromHash()));function header(title,desc){return `<h1>${title}</h1><p>${desc}</p>`}function render(){let c=client();$('#switcher').innerHTML=state.clients.map(x=>`<option value="${esc(x.id)}" ${x.id===c.id?'selected':''}>${esc(x.name)}</option>`).join('');$('#nav').innerHTML=routes.map(([id,icon,t])=>`<button class="${page===id?'active':''}"  ${id===page?'aria-current="page"':''} data-page="${id}" type="button"><span aria-hidden="true">${icon}</span> ${t}</button>`).join('');$('#nav').querySelectorAll('button').forEach(b=>b.onclick=()=>go(b.dataset.page));({home,post,ad,audiences,mentor,connect,clients,setup,strategy,reports,brain,seo}[page])();
+  $('#app').querySelectorAll('label').forEach(label=>{
+    const field=label.nextElementSibling;
+    if(!label.htmlFor && !label.querySelector('input') && field && /^(INPUT|SELECT|TEXTAREA)$/.test(field.tagName)) label.htmlFor=field.id;
+  });}$('#switcher').onchange=e=>{state.selected=e.target.value;step=0;save();go('home')};function home(){let c=client();$('#app').innerHTML=`<div class="hero"><span class="tag">İŞLETME PANELİ</span><h1 style="margin-top:14px">Merhaba, ${esc(c.name)}!</h1><p>Bugün işletmeniz için bir adım daha atın. İçeriğinizi hazırlayın, reklamınızı planlayın, mentorunuzla ilerleyin.</p><button class="btn" id="start">Bugünkü görevimi gör →</button> <button class="btn secondary" id="quick">İşletmemi kur</button></div><div class="grid">${[['✦','Post hazırla','Fotoğrafınızla tasarım ve açıklama oluşturun.','post'],['↗','Reklam ver','Bütçenizi seçin, reklam taslağınızı hazırlayın.','ad'],['◎','Mentoruma sor','Haftalık video ve içerik planınızı uygulayın.','mentor']].map(([i,t,d,p])=>`<button class="card action" data-go="${p}"><span class="symbol">${i}</span><h2>${t}</h2><p>${d}</p></button>`).join('')}</div><div class="grid section"><div class="card"><span class="muted">Kaydedilen postlar</span><span class="stat">${c.posts.length}</span></div><div class="card"><span class="muted">Reklam taslakları</span><span class="stat">${c.ads.length}</span><button class="btn secondary" id="homeReports">Raporları aç</button></div><div class="card"><span class="muted">Haftalık görevler</span><span class="stat">${progress(c)}/7</span></div></div><div class="card section"><div class="line between"><div><h3>İşletmenizi bağlayın</h3><p>Bağlantı adımlarını kontrol edin.</p></div><button class="btn secondary" id="link">Kurulum asistanı</button></div></div>`;$('#homeReports').onclick=()=>go('reports');$('#start').onclick=()=>go('mentor');$('#quick').onclick=()=>go('setup');$('#link').onclick=()=>go('connect');document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))}
+function post(){let c=client();$('#app').innerHTML=header('Post hazırla','Kare gönderi veya hikâye tasarımı hazırlayın ve açıklamasını düzenleyin.')+`<div class="grid two section"><div class="card"><label>Başlık (ürün, hizmet veya duyuru)</label><input id="pn" maxlength="80" value="${esc(c.product)}" placeholder="Örn. Yeni sezon hizmetlerimiz"><label>Kısa mesaj veya teklif (isteğe bağlı)</label><input id="po" maxlength="80" placeholder="Örn. İlk randevuya %10 indirim"><label>Fotoğraf (isteğe bağlı)</label><input id="pf" type="file" accept="image/*"><label>Format</label><select id="fmt"><option value="1080">Instagram kare · 1080 × 1080</option><option value="1920">Hikâye · 1080 × 1920</option></select><label>İçerik amacı</label><select id="postAngle"><option>Tanıtım</option><option>Kampanya</option><option>Etkileşim</option><option>Bilgilendirme</option></select><label>Marka rengi</label><input id="pc" type="color" value="${esc(c.color)}"><button class="btn section" id="generate">✦ Tasarım ve metin oluştur</button><label>Instagram açıklaması</label><textarea id="caption"></textarea><div class="line"><button class="btn secondary" id="copy">Metni kopyala</button><button class="btn secondary" id="savepost">Postu kaydet</button></div></div><div class="card preview"><h3>Canlı önizleme</h3><canvas id="canvas" aria-label="Post tasarımı önizlemesi" width="1080" height="1080"></canvas><button class="btn section" id="download">PNG olarak kaydet</button></div></div><div class="card section"><h2>Kaydedilen postlar</h2><div id="postList"></div></div>`;const caption=$('#caption');
+let captionEdited=false;
+let photoRequest=0;
+caption.oninput=()=>{captionEdited=true};
+function showPosts(){
+  $('#postList').innerHTML=c.posts.length?c.posts.map((p,i)=>`<div class="task"><div><strong>${esc(p.name)}${p.offer?' · '+esc(p.offer):''}</strong><span class="muted">${esc(p.date)} · ${esc(p.format)}</span><details><summary>Açıklamayı gör</summary><p>${esc(p.caption)}</p></details><button class="btn secondary" data-post="${i}">Taslağı aç</button></div></div>`).reverse().join(''):'<p>Henüz kayıt yok.</p>';
+}
+$('#postList').onclick=event=>{
+  const button=event.target.closest('[data-post]');
+  if(!button)return;
+  const saved=c.posts[Number(button.dataset.post)];
+  $('#pn').value=saved.name;
+  $('#po').value=saved.offer||'';
+  $('#fmt').value=saved.format==='Hikâye'?'1920':'1080';
+  $('#pc').value=saved.color||c.color;
+  $('#postAngle').value=['Tanıtım','Kampanya','Etkileşim','Bilgilendirme'].includes(saved.angle)?saved.angle:'Tanıtım';
+  caption.value=saved.caption;
+  captionEdited=true;
+  photo=null;
+  photoRequest++;
+  $('#pf').value='';
+  draw(false);
+  $('#pn').focus();
+};
+showPosts();
+$('#pf').onchange=e=>{const f=e.target.files[0];const request=++photoRequest;if(!f){photo=null;draw(!captionEdited);return;}if(f.size>20*1024*1024){e.target.value='';photo=null;draw(!captionEdited);return toast('20 MB altında bir fotoğraf seçin.');}let img=new Image();let url=URL.createObjectURL(f);img.onload=()=>{
+  URL.revokeObjectURL(url);
+  if(!caption.isConnected||request!==photoRequest)return;
+  photo=img;
+  draw(!captionEdited);
+};
+img.onerror=()=>{
+  URL.revokeObjectURL(url);
+  if(!caption.isConnected||request!==photoRequest)return;
+  photo=null;
+  draw(!captionEdited);
+  toast('Fotoğraf açılamadı. JPG veya PNG biçiminde tekrar deneyin.');
+};img.src=url};$('#generate').onclick=()=>{captionEdited=false;draw(true);toast('Tasarım ve metin hazır')};
+['pn','po','fmt','pc','postAngle'].forEach(id=>$('#'+id).onchange=()=>draw(!captionEdited));$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#caption').value);toast('Metin kopyalandı')}catch{$('#caption').select();toast('Metni seçtik, kopyalayabilirsiniz.')}};$('#download').onclick=()=>{const canvas=$('#canvas');
+  canvas.toBlob(blob=>blob?download(blob,'ajanspilot-post.png'):toast('PNG oluşturulamadı.'),'image/png')};$('#savepost').onclick=()=>{let n=$('#pn').value.trim();if(!n)return toast('Başlık yazın.');c.posts.push({name:n,offer:$('#po').value.trim(),color:$('#pc').value,angle:$('#postAngle').value,caption:$('#caption').value,format:$('#fmt').value==='1080'?'Kare':'Hikâye',date:new Date().toLocaleDateString('tr-TR')});if(save()){
+  showPosts();
+  toast('Post kaydedildi. PNG dosyasını ayrıca kaydedin.');
+}};draw(true)}
+function draw(updateCaption){const c=client(),cv=$('#canvas'),ctx=cv.getContext('2d'),w=1080,h=Number($('#fmt').value),n=$('#pn').value.trim()||'Başlığınız',o=$('#po').value.trim(),col=$('#pc').value;cv.height=h;ctx.fillStyle='#f6f3ee';ctx.fillRect(0,0,w,h);ctx.fillStyle=col;ctx.fillRect(0,0,w,Math.round(h*.24));ctx.textAlign='center';function txt(t,y,size,color,max=950){ctx.font=`700 ${size}px Georgia`;while(ctx.measureText(t).width>max&&size>20){size-=2;ctx.font=`700 ${size}px Georgia`}ctx.fillStyle=color;ctx.fillText(t,w/2,y)}txt(c.name,h*.09,48,'#ffffff');txt(n,h*.19,78,'#ffffff');let top=h*.28,ph=h*.43;ctx.save();ctx.beginPath();roundedPath(ctx,70,top,940,ph,35);ctx.clip();if(photo){let scale=Math.max(940/photo.width,ph/photo.height);ctx.drawImage(photo,70+(940-photo.width*scale)/2,top+(ph-photo.height*scale)/2,photo.width*scale,photo.height*scale)}else{ctx.fillStyle='#e6e1d8';ctx.fillRect(70,top,940,ph);txt('FOTOĞRAFINIZ',top+ph*.46,44,col);txt('Fotoğraf yükleyerek kişiselleştirin',top+ph*.59,28,col)}ctx.restore();txt(o||'Detaylar için bize ulaşın',h*.83,o?72:56,col);txt(ctaText(c),h*.91,36,col);if(c.city)txt('📍 '+c.city,h*.96,30,col);if(updateCaption)$('#caption').value=postCaption(c,n,o,$('#postAngle').value);
+}
+function ad(){let c=client();$('#app').innerHTML=header('Reklam ver','Reklam bütçenizi belirleyin. Teknik detayları taslak olarak hazırlayalım.')+`<div class="notice">Reklam bu uygulamadan henüz doğrudan yayınlanmaz. Taslağı burada hazırlayın, sonra Meta Reklam Yöneticisi’nde yayınlayın. Reklam verebilmek için reklam hesabınızda ödeme yöntemi ekli olmalı.</div><div class="grid two section"><div class="card"><label>Tanıtılacak ürün</label><input id="an" value="${esc(c.product)}"><label>Reklam hedefi</label><select id="ag">${GOALS.map(x=>`<option ${x===c.goal?'selected':''}>${x}</option>`).join('')}</select><label>Günlük bütçe (TL)</label><input id="ab" type="number" min="1" step="0.01" value="${esc(c.budget||300)}"><label>Kaç gün?</label><input id="ad" type="number" min="1" max="90" value="7"><label>Hedef bölge</label><input id="ar" value="${esc(c.city||'Türkiye')}"><button class="btn section" id="plan">Reklam planını oluştur</button></div><div class="card" id="apreview"></div></div><div class="card section"><h2>Reklam taslakları</h2><div id="adslist"></div></div>`;function values(){return {name:$('#an').value.trim(),goal:$('#ag').value,budget:Number($('#ab').value),days:Number($('#ad').value),region:$('#ar').value.trim()}}function preview(){let v=values();let target={'WhatsApp mesajı':'Mesaj başlatma odaklı','Web sitesi ziyareti / satış':'Trafik veya satış odaklı (site izleme kodu gerekli)','Telefon araması':'Arama odaklı','Randevu / rezervasyon':'Mesaj veya form ile randevu odaklı','Form ile müşteri adayı':'Potansiyel müşteri formu odaklı','Instagram profil ziyareti':'Profil ziyareti odaklı','Marka bilinirliği':'Erişim odaklı'}[v.goal];$('#apreview').innerHTML=`<span class="tag">TASLAK</span><h2 style="margin-top:15px">${esc(v.name||'Ürün')}</h2><p>${esc(target)}</p><p>Hedef bölge: ${esc(v.region)}</p><p>Öneri: Dikey tanıtım videosu + teklifinizi gösteren görsel. Önce geniş kitleyi test edin; gerçek hesap verisiyle değerlendirin.</p><hr style="border:0;border-top:1px solid var(--border)"><span class="muted">Planlanan toplam bütçe</span><span class="stat">${money(Math.max(0,v.budget*v.days)||0)}</span><p class="muted">Vergi ve diğer ücretler hariç tahmin.</p><div class="line"><button class="btn" id="savead">Taslağı kaydet</button><a class="btn secondary" href="https://adsmanager.facebook.com/" target="_blank" rel="noopener noreferrer">Meta’da yayınla ↗</a></div>`;$('#savead').onclick=()=>{if(!v.name||!v.region||!Number.isFinite(v.budget)||v.budget<1||!Number.isFinite(v.budget*v.days)||!Number.isInteger(v.days)||v.days<1||v.days>90)return toast('Ürün, bölge, bütçe ve süreyi kontrol edin.');c.ads.push({...v,id:uid(),status:'Taslak',date:new Date().toLocaleDateString('tr-TR')});if(save()){list();toast('Reklam taslağı kaydedildi. Yayınlanmadı.')}}}function list(){$('#adslist').innerHTML=c.ads.length?c.ads.slice().reverse().map(a=>`<div class="task line between"><div><strong>${esc(a.name)} · ${esc(a.goal)}</strong><span class="muted">${money(a.budget*a.days)} · ${a.days} gün · ${esc(a.region)} · Taslak</span></div><button class="btn danger" data-del="${esc(a.id)}">Sil</button></div>`).join(''):'<p>Henüz reklam taslağı yok.</p>';document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Bu reklam taslağı silinsin mi?'))return;c.ads=c.ads.filter(a=>a.id!==b.dataset.del);save();list()})}$('#plan').onclick=preview;['an','ag','ab','ad','ar'].forEach(id=>$('#'+id).oninput=preview);preview();list()}
+const week=()=>{let d=new Date();d.setDate(d.getDate()-((d.getDay()+6)%7));return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};function progress(c){return (c.done[week()]||[]).length}function mentor(){let c=client(),s=sec(c),n=c.product||'hizmetiniz',w=week();
+const days=['Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi','Pazar'],formats=['Reels','Hikâye','Reels','Post','Reels','Hikâye','Analiz'];
+const how={Reels:'Dikey çek (9:16). İlk 3 saniyede sonucu veya en ilginç anı göster. 15–30 saniye tut, altyazı ekle, sonunda tek çağrı yap: '+ctaText(c)+'.',Hikâye:'3–5 kare paylaş. Anket veya soru çıkartması ekle. Son karede mesaj veya bağlantı butonu kullan.',Post:'Post hazırla ekranında tasarım oluştur. Açıklamaya şehir ve sektör etiketlerini ekle.',Analiz:'Haftanın erişim, kaydetme, paylaşım ve gelen mesaj sayılarını not al. En iyi içeriği gelecek hafta farklı bir açıyla tekrarla.'};
+const items=days.map((d,i)=>[d,formats[i],i===6?'Haftayı değerlendir':s.ideas[i],how[formats[i]]]);
+const focus={'WhatsApp mesajı':'Gelen WhatsApp mesajı','Web sitesi ziyareti / satış':'Siteye tıklama ve satış','Telefon araması':'Gelen arama','Randevu / rezervasyon':'Alınan randevu','Form ile müşteri adayı':'Doldurulan form','Instagram profil ziyareti':'Profil ziyareti ve yeni takipçi','Marka bilinirliği':'Erişim ve izlenme'}[c.goal]||'Gelen mesaj';
+const nowWeek=Math.min(3,Math.floor((new Date().getDate()-1)/7));
+const road=[['1. hafta · Tanıtım','Kim olduğunuzu ve ne sunduğunuzu net anlatın.'],['2. hafta · Güven','Müşteri yorumları, ekip ve perde arkası paylaşın.'],['3. hafta · Teklif','Net bir kampanya veya fırsat sunun.'],['4. hafta · Analiz','En iyi içeriği bulun, reklam bütçesini ona verin.']];
+const tags=[...new Set([...s.kw.map(k=>tagify(k.replace('{city}',c.city||'').replace('{offer}',n))),tagify(c.name),tagify(c.city)])].filter(t=>t.length>2);
+$('#app').innerHTML=header('Dijital mentor',esc(c.sector||'İşletmeniz')+' için haftalık içerik planı, video senaryosu ve büyüme yol haritası.')+(c.sector?'':'<div class="notice">Size özel öneriler için önce <a href="#setup">Hızlı başlangıç</a> ekranında sektörünüzü seçin.</div>')+`<div class="grid two section"><div class="card"><div class="line between"><h2>Haftalık görevler</h2><span class="pill">${w}</span></div>${c.latestDecision?`<p><strong>Son reklam değerlendirmesi · ${esc(c.latestDecision.action)}</strong><br>${esc(c.latestDecision.reason)}</p>`:''}<p id="progressText">${progress(c)}/7 tamamlandı</p><div class="bar"><div id="progressBar" style="width:${progress(c)/7*100}%"></div></div>${items.map(([day,type,title,detail],i)=>`<div class="task"><input type="checkbox" aria-label="${day} tamamlandı" data-task="${i}" ${(c.done[w]||[]).includes(i)?'checked':''}><div><span class="muted">${day} · ${type}</span><strong>${esc(title)}</strong><details ${i===(new Date().getDay()+6)%7?'open':''}><summary>Nasıl hazırlayacağım?</summary><p>${esc(detail)}</p></details></div></div>`).join('')}</div><div><div class="card"><h2>Bu ayın yol haritası</h2><p>Takip edeceğiniz ana sonuç: <strong>${esc(focus)}</strong></p><div class="roadmap">${road.map(([t,d],i)=>`<div class="${i===nowWeek?'now':''}"><strong>${t}${i===nowWeek?' · şu an':''}</strong><br><span class="muted">${d}</span></div>`).join('')}</div>${s.note?`<p class="notice">${esc(s.note)}</p>`:''}</div><div class="card section"><h2>Video senaryo üreticisi</h2><label>Hedef</label><select id="mg"><option>Satış</option><option>Erişim</option><option>Güven</option></select><label>Çekim biçimi</label><select id="mentorStyle"><option>Gösterim</option><option>Soru-cevap</option><option>Süreç anlatımı</option></select><label>Video süresi (sn)</label><select id="md"><option>15</option><option selected>30</option><option>60</option></select><button id="script" class="btn section">Senaryomu hazırla</button><pre id="scriptout" aria-live="polite"></pre><button class="btn secondary" id="mentorPost">Posta geç</button></div><div class="card section"><h2>Etiket önerileri</h2><p>${tags.map(esc).join(' ')}</p><p class="muted">3–5 etiket yeterli. Paylaşım saatini 3 farklı saatte deneyip Instagram istatistiklerinden en iyisini seçin.</p></div><div class="card section"><h2>Video öz değerlendirmesi</h2>${['İlk 3 saniye dikkat çekiyor','Görüntü aydınlık ve net','Konuşma anlaşılır','Altyazı var','İletişim yolu belli'].map((t,i)=>`<label><input type="checkbox" data-score="${i}" ${(c.mentorScore||[]).includes(i)?'checked':''}> ${t}</label>`).join('')}<p id="score">${(c.mentorScore||[]).length}/5 kontrol tamamlandı</p></div></div></div>`;
+document.querySelectorAll('[data-task]').forEach(el=>el.onchange=()=>{let i=Number(el.dataset.task),a=c.done[w]||[];c.done[w]=el.checked?[...new Set([...a,i])]:a.filter(x=>x!==i);save();$('#progressText').textContent=progress(c)+'/7 tamamlandı';$('#progressBar').style.width=progress(c)/7*100+'%'});
+document.querySelectorAll('[data-score]').forEach(el=>el.onchange=()=>{c.mentorScore=Array.from(document.querySelectorAll('[data-score]:checked'),item=>Number(item.dataset.score));save();$('#score').textContent=c.mentorScore.length+'/5 kontrol tamamlandı'});
+$('#mentorPost').onclick=()=>go('post');
+$('#script').onclick=()=>{let d=Number($('#md').value),g=$('#mg').value,style=$('#mentorStyle').value,mid=Math.round(d*.55);
+const hook=g==='Satış'?`${n} arıyorsanız bu videoyu kaçırmayın!`:g==='Erişim'?`${n} hakkında bunu biliyor muydunuz?`:`${n} nasıl yapılıyor, birlikte bakalım.`;
+const body={'Gösterim':n+' sonucunu yakın çekimle göster.','Soru-cevap':'Müşterilerin en çok sorduğu soruyu ekrana yaz ve yanıtla: '+s.faq[0],'Süreç anlatımı':n+' sürecini başlangıç, uygulama ve sonuç olarak üç kısa açıyla göster.'}[style];
+const end=g==='Satış'?ctaText(c)+'.':g==='Erişim'?'Sizce nasıl? Yorumlara yazın.':'Sorularınızı bize iletin.';
+$('#scriptout').textContent=`0–3 sn: ${hook}\n3–${mid} sn: ${body}\n${mid}–${d-3} sn: Farkınızı ve müşteriye sağladığı faydayı gerçek bilgilerle anlatın.\n${d-3}–${d} sn: ${end}\n\nDikey 9:16, doğal ışık, okunabilir altyazı.\nAçıklama: ${postCaption(c,n,'',g==='Satış'?'Kampanya':'Etkileşim').split('\n')[0]}\nEtiketler: ${tags.slice(0,4).join(' ')}`}}
+function connect(){
+  renderConnectionChecklist();
+  const profile=client();
+  const card=document.createElement('section');
+  card.className='card section';
+  card.innerHTML=`
+    <h2>Müşteri şifresi olmadan Meta erişimi</h2>
+    <p>Müşteri kendi Meta hesabından ajansınıza iş ortağı erişimi verir. Ajans ekibi kendi Meta hesaplarıyla çalışır.</p>
+    <label for="partnerSetup">Müşterinin işletme portföyü</label>
+    <select id="partnerSetup">
+      <option value="new">Yok, sıfırdan kuracağız</option>
+      <option value="existing">Var, ajansa erişim vereceğiz</option>
+    </select>
+    <div id="newPortfolio" class="platform">
+      <h3>1. İşletme portföyünü kurun</h3>
+      <ol class="instructions">
+        <li>Müşteri kendi cihazında Meta Business Suite’i açar. Facebook oturumu açıksa onunla devam eder. Meta giriş veya doğrulama isterse müşteri işlemi kendi ekranında tamamlar.</li>
+        <li>Portföy menüsünden işletme portföyü oluşturur. İşletme adı ve e-postasını girer, Meta isterse e-postasını doğrular.</li>
+        <li>Meta ayarlarından işletmenin Facebook Sayfasını ve reklam hesabını ekler veya oluşturur. Instagram kullanılacaksa profesyonel hesabını da bağlar.</li>
+      </ol>
+      <a class="btn" href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Meta’da kuruluma başla ↗</a>
+      <p><a href="https://en-gb.facebook.com/business/learn/lessons/introduction-meta-business-suite" target="_blank" rel="noopener noreferrer">Meta kurulum rehberi ↗</a></p>
+    </div>
+    <h3 id="partnerStep">2. Ajansa iş ortağı erişimi verin</h3>
+    <ol class="instructions">
+      <li>Müşteri, <a href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Meta Business Suite’i</a> açar ve doğru işletme portföyünü seçer.</li>
+      <li>Ayarlar → İş Ortakları → Ekle bölümünden bir iş ortağına varlık erişimi verme seçeneğini açar ve ajansın işletme portföyü kimliğini girer.</li>
+      <li>Reklam hesabını, Facebook Sayfasını ve gerekiyorsa Instagram hesabını seçip yalnızca işle ilgili izinleri verir.</li>
+      <li>Ajans, kendi hesabıyla <a href="https://adsmanager.facebook.com/" target="_blank" rel="noopener noreferrer">Meta Reklam Yöneticisi’ni</a> açıp doğru reklam hesabının göründüğünü kontrol eder.</li>
+    </ol>
+    <form id="partnerForm">
+      <label for="partnerId">Ajansın Meta işletme portföyü kimliği</label>
+      <input id="partnerId" type="text" inputmode="numeric" pattern="[0-9]+" maxlength="32" required aria-describedby="partnerHint">
+      <p id="partnerHint" class="muted">Kimliği, ajans portföyündeki Ayarlar → İşletme bilgileri kısmında bulabilirsiniz.</p>
+      <button class="btn" type="submit">Müşteriye gönderilecek mesajı hazırla</button>
+    </form>
+    <div id="partnerMessage" hidden>
+      <label for="partnerText">Müşteri mesajı</label>
+      <textarea id="partnerText" rows="6" readonly></textarea>
+      <button class="btn secondary" id="copyPartner" type="button">Mesajı kopyala</button>
+    </div>
+    <p class="muted">Erişim Meta’da verilir ve kaldırılır. AjansPilot bu ekrandan Meta hesabına bağlanmaz veya erişimi doğrulamaz.</p>
+  `;
+  $('#app').insertBefore(card,$('#app').querySelector('.notice'));
+  const setupField=$('#partnerSetup');
+  setupField.value=profile.metaSetupMode==='existing'?'existing':'new';
+  function showSetup(){
+    const existing=setupField.value==='existing';
+    $('#newPortfolio').hidden=existing;
+    $('#partnerStep').textContent=(existing?'':'2. ')+'Ajansa iş ortağı erişimi verin';
+    $('#partnerMessage').hidden=true;
+  }
+  setupField.onchange=()=>{
+    profile.metaSetupMode=setupField.value;
+    showSetup();
+    save();
+  };
+  showSetup();
+  $('#partnerId').value=typeof state.metaAgencyId==='string'?state.metaAgencyId:'';
+  $('#partnerForm').onsubmit=event=>{
+    event.preventDefault();
+    const id=$('#partnerId').value.trim();
+    if(!/^[0-9]{1,32}$/.test(id))return toast('İşletme kimliğini rakamlarla girin.');
+    state.metaAgencyId=id;
+    save();
+    $('#partnerText').value=partnerMessage(id,setupField.value);
+    $('#partnerMessage').hidden=false;
+  };
+  $('#partnerId').oninput=()=>{$('#partnerMessage').hidden=true};
+  $('#copyPartner').onclick=async()=>{
+    const field=$('#partnerText');
+    try{
+      await navigator.clipboard.writeText(field.value);
+      toast('Müşteri mesajı kopyalandı.');
+    }catch{
+      field.focus();
+      field.select();
+      toast('Mesaj seçildi. Kopyalama komutunu kullanın.');
+    }
+  };
+  const info=profile.links||{};
+  const linkCard=document.createElement('section');
+  linkCard.className='card section';
+  linkCard.innerHTML=`<h2>Kayıtlı hesap bilgileri</h2><p class="muted">Bağladığınız hesapları kaydedin; bir dahaki girişte hazır olur.</p><form id="linkForm"><label for="lkAct">Meta reklam hesabı kimliği</label><input id="lkAct" inputmode="numeric" maxlength="32" placeholder="Örn. 123456789012345" value="${esc(info.adAccount)}"><label for="lkPage">Facebook Sayfası</label><input id="lkPage" maxlength="200" placeholder="Sayfa adı veya bağlantısı" value="${esc(info.page)}"><label for="lkIg">Instagram kullanıcı adı</label><input id="lkIg" maxlength="60" placeholder="@kullaniciadi" value="${esc(info.instagram)}"><label for="lkWeb">Web sitesi</label><input id="lkWeb" type="url" maxlength="200" placeholder="https://" value="${esc(profile.website)}"><button class="btn section" type="submit">Bilgileri kaydet</button></form><p id="linkStatus" class="muted">${info.savedAt?'✓ Kayıtlı · '+esc(info.savedAt):'Henüz kaydedilmedi.'}</p>`;
+  $('#app').append(linkCard);
+  $('#linkForm').onsubmit=event=>{
+    event.preventDefault();
+    profile.links={adAccount:$('#lkAct').value.replace(/\D/g,''),page:$('#lkPage').value.trim(),instagram:$('#lkIg').value.trim(),savedAt:new Date().toLocaleString('tr-TR')};
+    profile.website=$('#lkWeb').value.trim();
+    if(save()){$('#linkStatus').textContent='✓ Kayıtlı · '+profile.links.savedAt;toast('Hesap bilgileri kaydedildi.');}
+  };
+}
+
+function partnerMessage(id,setupMode){
+  const setup=setupMode==='new'?[
+    'İlk kez kuruyorsanız kendi cihazınızda https://business.facebook.com/ adresini açın. Facebook hesabınızla devam edip işletme portföyünüzü oluşturun. İstenirse işletme e-postanızı doğrulayın.',
+    'Portföyünüze Facebook Sayfanızı ve reklam hesabınızı ekleyin veya oluşturun. Instagram’da reklam verecekseniz profesyonel Instagram hesabınızı da bağlayın.'
+  ]:[];
+  return [
+    'Merhaba, Facebook ve Instagram reklamlarınızı yönetebilmemiz için Meta üzerinden iş ortağı erişimi verebilir misiniz? Şifrenizi paylaşmanız gerekmez.',
+    ...setup,
+    'Meta Business Suite’te işletme portföyünüzü seçin. Ayarlar → İş Ortakları → Ekle üzerinden ajansa varlık erişimi verin.',
+    'Ajansın Meta işletme portföyü kimliği: '+id,
+    'İlgili reklam hesabını ve Facebook Sayfasını seçin. Instagram reklamı için bağlı Instagram hesabını da ekleyin. Sadece reklam yönetimi için gerekli izinleri verin. İşlemi tamamlayınca bize haber verebilir misiniz?'
+  ].join('\n\n');
+}
+
+function renderConnectionChecklist(){let c=client(),checks=['Facebook hesabım var','İşletme sayfam var','Profesyonel Instagram hesabım var','İşletme portföyüm var','Reklam hesabım var','Ödeme yöntemim hazır'];$('#app').innerHTML=header('Akıllı işletme kurulumu','Teknik bilgiye gerek kalmadan bağlantı hazırlığınızı tamamlayın.')+`<div class="notice">Bu prototip Meta ile yetkilendirme yapmaz. İşaretler kendi beyanınızdır; gerçek hesap durumunu doğrulamaz.</div><div class="grid two section"><div class="card"><h2>Kurulum kontrolü</h2>${checks.map((s,i)=>`<label class="task"><input type="checkbox" data-check="${i}" ${c.checks.includes(i)?'checked':''}> ${s}</label>`).join('')}<p id="checkCount">${c.checks.length}/6 hazır</p><a class="btn" style="display:inline-block;text-decoration:none" href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Meta Business Suite'i aç ↗</a></div><div class="card"><h2>Bir sonraki adım</h2><ol class="instructions">
+<li>Meta Business Suite’te doğru işletme portföyünü ve Facebook Sayfasını seçin.</li>
+<li>Mobil uygulamada Ayarlar’ı açın. Instagram’ın yanındaki Bağlan seçeneğini kullanın ve Instagram hesabınızla devam edin.</li>
+<li>Meta’da Sayfanızın ve Instagram hesabınızın birlikte göründüğünü kontrol edin. Tamamladığınız adımları soldaki listede işaretleyin.</li>
+</ol><p><a href="https://secure.facebook.com/business/tools/meta-business-suite/get-started" target="_blank" rel="noopener noreferrer">Meta Business Suite bağlantı kılavuzu ↗</a></p><button class="btn secondary" id="support">Destek notunu hazırla</button><pre id="supportout"></pre></div></div>`;document.querySelectorAll('[data-check]').forEach(el=>el.onchange=()=>{$('#supportout').textContent='';let i=Number(el.dataset.check);c.checks=el.checked?[...new Set([...c.checks,i])]:c.checks.filter(x=>x!==i);save();$('#checkCount').textContent=c.checks.length+'/6 hazır'});$('#support').onclick=()=>$('#supportout').textContent=c.name+' — Kurulum desteği gereken adımlar:\n'+(checks.filter((_,i)=>!c.checks.includes(i)).join('\n')||'Tüm adımlar beyan edildi; gerçek yetkilendirme gerekli.')}
+function audiences(){
+  const profile=client();
+  $('#app').innerHTML=header('Hedef Kitleler',esc(profile.name)+' için ulaşmak istediğiniz kişileri tanımlayın.')+
+    `<div class="card section">
+      <form id="audienceForm">
+        <label for="audienceText">Hedef kitle açıklaması (isteğe bağlı)</label>
+        <textarea id="audienceText" rows="6" maxlength="2000" placeholder="Örn. İstanbul’da yaşayan, evde kahve demlemeyi seven 25–45 yaş arası kişiler."></textarea>
+        <button class="btn section" type="submit">Hedef kitleyi kaydet</button>
+      </form>
+    </div>`;
+  const field=$('#audienceText');
+  field.value=typeof profile.audience==='string'?profile.audience:'';
+  $('#audienceForm').onsubmit=event=>{
+    event.preventDefault();
+    profile.audience=field.value.trim();
+    field.value=profile.audience;
+    if(save())toast(profile.audience?'Hedef kitle kaydedildi.':'Hedef kitle alanı temizlendi.');
+  };
+}
+
+function normalizeName(text){
+  return String(text||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('tr-TR');
+}
+
+function clients(editId){
+  const profile=state.clients.find(item=>item.id===editId);
+  const value=key=>esc(profile ? profile[key] : '');
+  const options=(items,key)=>items.map(item=>`<option ${profile&&profile[key]===item?'selected':''}>${item}</option>`).join('');
+  $('#app').innerHTML=header('Müşteri yönetimi','İşletme bilgilerini ve taslakları müşteri bazında yönetin.')+
+    `<div class="grid two section">
+      <div class="card"><h2>${profile?'İşletmeyi düzenle':'Yeni müşteri ekle'}</h2>
+        <form id="cf">
+          <label for="cn">İşletme adı</label><input id="cn" maxlength="100" required value="${value('name')}">
+          <label for="cs">Sektör</label><select id="cs" required>${sectorOptions(profile?.sector)}</select>
+          <label for="cp">Ne sunuyorsunuz?</label><input id="cp" maxlength="120" required value="${value('product')}" placeholder="Örn. saç bakımı, diş tedavisi, İngilizce kursu">
+          <label for="cy">Şehir / hizmet bölgesi</label><input id="cy" maxlength="80" value="${value('city')}" placeholder="Örn. İstanbul veya Türkiye geneli">
+          <label for="cg">Reklam hedefi</label><select id="cg">${options(GOALS,'goal')}</select>
+          <label for="cb">Günlük planlama bütçesi (TL)</label><input id="cb" type="number" min="1" step="0.01" value="${esc(profile?.budget||300)}" required>
+          <div class="line section"><button class="btn" type="submit">${profile?'Değişiklikleri kaydet':'Müşteriyi ekle'}</button>
+          ${profile?'<button type="button" class="btn secondary" id="cancelProfile">Vazgeç</button>':''}</div>
+        </form>
+      </div>
+      <div class="card"><h2>İşletmeler (${state.clients.length})</h2>
+        <label for="clientSearch">İşletme, sektör veya ürün ara</label><input type="search" id="clientSearch">
+        <div id="clientList"></div>
+        <p class="notice">${cloud.user?'Müşteri kayıtları hesabınızda saklanır ve her cihazdan erişilebilir.':'Müşteri kayıtları bu tarayıcıda saklanır.'} Yedek dosyası tüm işletmelerin kayıtlarını içerir.</p>
+        <button class="btn secondary" id="export">Verileri JSON olarak yedekle</button>
+      </div>
+    </div>`;
+  const list=$('#clientList');
+  function showClients(){
+    const query=normalizeName($('#clientSearch').value);
+    const matches=state.clients.filter(item=>[item.name,item.sector,item.product].some(text=>normalizeName(text).includes(query)));
+    list.innerHTML=matches.map(item=>`<div class="task line between"><div><strong>${esc(item.name)}</strong>
+      <span class="muted">${esc(item.sector)} · ${item.posts.length} post · ${item.ads.length} reklam</span></div>
+      <div class="line"><button class="btn secondary" data-client="${esc(item.id)}">Aç</button>
+      <button class="btn secondary" data-edit="${esc(item.id)}">Düzenle</button></div></div>`).join('')||'<p>Eşleşen işletme bulunamadı.</p>';
+  }
+  $('#clientSearch').oninput=showClients;
+  showClients();
+  list.onclick=event=>{
+    const button=event.target.closest('button');
+    if(!button)return;
+    if(button.dataset.edit){clients(button.dataset.edit);$('#cn').focus();return;}
+    if(button.dataset.client){state.selected=button.dataset.client;step=0;save();go('home');}
+  };
+  if(profile)$('#cancelProfile').onclick=()=>clients();
+  $('#cf').onsubmit=event=>{
+    event.preventDefault();
+    const fields={
+      name:$('#cn').value.trim(),sector:$('#cs').value.trim(),product:$('#cp').value.trim(),
+      city:$('#cy').value.trim(),goal:$('#cg').value,
+      budget:$('#cb').valueAsNumber
+    };
+    if(!fields.name||!fields.sector||!fields.product||
+      !Number.isFinite(fields.budget)||fields.budget<1) return toast('İşletme bilgilerini kontrol edin.');
+    if(state.clients.some(item=>item!==profile&&normalizeName(item.name)===normalizeName(fields.name))) return toast('Bu adla bir müşteri zaten kayıtlı.');
+    if(profile){
+      Object.assign(profile,fields);
+      if(save())toast('İşletme güncellendi.');
+      render();
+    }else{
+      const id=uid();
+      state.clients.push({...fields,id,color:'#245bdf',checks:[],posts:[],ads:[],done:{}});
+      state.selected=id;
+      if(save())toast('Müşteri eklendi.');
+      go('home');
+    }
+  };
+  $('#export').onclick=()=>download(new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),'ajanspilot-yedek.json');
+}
+
+let step=0,draft={},setupClient=null;function setup(){let c=client();if(setupClient!==c.id){step=0;setupClient=c.id;}if(step===0&&draft.owner!==c.id)draft={name:c.id==='demo'?'':c.name,sector:c.sector||'',product:c.product||'',city:c.city||'',goal:c.goal,budget:c.budget||300,owner:c.id};let fields=[`<label>İşletme adı</label><input id="wn" value="${esc(draft.name)}" placeholder="İşletmenizin adı"><label>Sektör</label><select id="ws">${sectorOptions(draft.sector)}</select><label>Ne sunuyorsunuz?</label><input id="wp" value="${esc(draft.product)}" placeholder="Örn. saç bakımı, diş tedavisi, İngilizce kursu"><label>Şehir / hizmet bölgesi</label><input id="wc" value="${esc(draft.city)}" placeholder="Örn. İstanbul veya Türkiye geneli">`,`<label>İşletmenizin hedefi</label><select id="wg">${goalOptions(draft.goal)}</select><label>Günlük reklam bütçesi (TL)</label><input id="wb" type="number" min="1" step="0.01" value="${draft.budget}"><p>Bu yalnızca planlama bütçesidir.</p>`,`<div class="platform"><h3>Facebook ve Instagram</h3><p>Çalışma alanını oluşturduktan sonra Hesap bağlantısı bölümünden Meta portföyünü kurabilir ve hesap bilgilerinizi kaydedebilirsiniz.</p><a href="https://business.facebook.com/" target="_blank" rel="noopener">Meta Business Suite'i aç ↗</a></div><div class="platform"><h3>Web sitesi</h3><p>SEO ve site ekranından sitenizi kaydedebilirsiniz.</p></div>`];$('#app').innerHTML=`<div class="wizard card"><span class="tag">ADIM ${step+1}/3</span><div class="steps">${[0,1,2].map(i=>`<span class="${i<=step?'on':''}"></span>`).join('')}</div><h1>${['İşletmenizi tanıyalım','Hedefinizi belirleyin','Hesap bağlantısı'][step]}</h1>${fields[step]}<div class="line section">${step?'<button id="back" class="btn secondary">Geri</button>':''}<button id="next" class="btn">${step===2?(c.id==='demo'?'Çalışma alanımı oluştur':'Kaydet'):'Devam et →'}</button></div></div>`;if(step)$('#back').onclick=()=>{if(step===1){draft.goal=$('#wg').value;draft.budget=Number($('#wb').value)||draft.budget}step--;setup()};$('#next').onclick=()=>{if(step===0){Object.assign(draft,{name:$('#wn').value.trim(),sector:$('#ws').value,product:$('#wp').value.trim(),city:$('#wc').value.trim()});if(!draft.name||!draft.sector||!draft.product)return toast('İşletme adı, sektör ve sunduğunuz hizmeti yazın.')}if(step===1){draft.goal=$('#wg').value;draft.budget=Number($('#wb').value);if(!Number.isFinite(draft.budget)||draft.budget<1)return toast('Geçerli bütçe girin.')}if(step<2){step++;setup();return}const {owner,...profile}=draft;if(c.id==='demo'){Object.assign(c,profile)}else{if(state.clients.some(item=>item!==c&&normalizeName(item.name)===normalizeName(draft.name)))return toast('Bu adla bir işletme zaten kayıtlı.');Object.assign(c,profile)}const saved=save();step=0;draft={};go('home');if(saved)toast('İşletme bilgileri kaydedildi.')}}
+function strategy(){let c=client();$('#app').innerHTML=header('Reklam stratejisi','Hedefinize göre uygulanabilir bir kampanya planı hazırlayın.')+`<div class="grid two section"><div class="card"><label>Hedef</label><select id="sg">${GOALS.map(g=>`<option ${g===c.goal?'selected':''}>${g}</option>`).join('')}</select><label>Günlük bütçe (TL)</label><input id="sb" type="number" min="1" value="${Number(c.budget)||300}"><label>Süre (gün)</label><input id="sd" type="number" min="1" max="90" value="7"><button id="strat" class="btn section">Stratejimi oluştur</button><p class="muted">Şablon tabanlı planlama; gerçek AI veya hesap verisine bağlı değil.</p></div><div class="card" id="sout"><h2>Strateji önizlemesi</h2><p>Hedef ve bütçeyi seçin.</p></div></div>`;$('#strat').onclick=()=>{let b=Number($('#sb').value),d=Number($('#sd').value),g=$('#sg').value;if(!Number.isFinite(b)||b<=0||!Number.isInteger(d)||d<1||d>90)return toast('Bütçe ve süreyi kontrol edin.');$('#sout').innerHTML=`<span class="tag">ÖNERİLEN PLAN</span><h2>${esc(c.product)}</h2><p>Hedef: ${esc(g)}</p><p>İki kreatif test edin: tanıtım videosu ve teklifinizi gösteren görsel.</p><p>İlk aşama: geniş kitle testi. Sonraki aşama: yeterli veri oluştuğunda sonuçları karşılaştırın.</p><div class="metric">${money(b*d)}</div><p>Planlanan toplam bütçe</p><button class="btn" id="sendad">Reklam taslağına geç</button>`;$('#sendad').onclick=()=>{go('ad');$('#ag').value=g;$('#ab').value=b;$('#ad').value=d;$('#plan').click()}}}
+function reportBars(rows){
+  const max=rows.reduce((largest,row)=>Math.max(largest,row.amount),0);
+  return `<ul class="report-chart">${rows.map(({label,amount,kind})=>`
+    <li>
+      <div class="report-label"><span>${esc(label)}</span><strong>${money(amount)}</strong></div>
+      <div class="report-track" aria-hidden="true"><span class="report-fill ${kind}" style="width:${max?amount/max*100:0}%"></span></div>
+    </li>`).join('')}</ul>`;
+}
+
+function reports(){
+  const c=client();
+  const inputs=c.brainInputs;
+  const measured=inputs ? decide(inputs) : null;
+  const hasMeasurement=Boolean(measured?.valid);
+  const draftRows=c.ads.map(ad=>({label:ad.name,amount:Number(ad.budget)*Number(ad.days),kind:'draft'}))
+    .filter(row=>Number.isFinite(row.amount)&&row.amount>=0);
+  const total=draftRows.reduce((sum,row)=>sum+row.amount,0);
+  const metrics=[
+    ['Sipariş',inputs?.orders],
+    ['Sipariş maliyeti',measured?.verified&&measured.cpa!=null?money(measured.cpa):'—'],
+    ['ROAS',measured?.verified&&measured.roas!=null?measured.roas.toLocaleString('tr-TR',{maximumFractionDigits:2})+'×':'—']
+  ];
+  $('#app').innerHTML=header('Raporlar',esc(c.name)+' · Reklam performansı ve içerik özeti')+`
+    <div class="grid section">
+      <div class="card"><p>Post taslakları</p><div class="metric">${c.posts.length}</div></div>
+      <div class="card"><p>Reklam taslakları</p><div class="metric">${c.ads.length}</div></div>
+      <div class="card"><p>Toplam planlanan taslak bütçesi</p><div class="metric">${money(total)}</div></div>
+    </div>
+    <div class="grid two section report-grid">
+      <section class="card">
+        <h2>Reklam harcaması ve gelir</h2>
+        ${hasMeasurement?`
+          <p class="muted">Son girilen ölçüm · ${inputs.days} gün · ${measured.verified?'Doğrulandı olarak işaretlendi':'Doğrulama bekliyor'}</p>
+          ${reportBars([{label:'Reklam harcaması',amount:inputs.spend,kind:'spend'},{label:'Net gelir',amount:inputs.revenue,kind:'income'}])}
+          <div class="grid report-kpis">${metrics.map(([label,value])=>`<div><div class="muted">${label}</div><div class="metric">${value}</div></div>`).join('')}</div>
+        `:'<p>Grafik için Reklam beynine harcama, sipariş ve gelir verilerini girip değerlendirmeyi kaydet.</p>'}
+        <p class="muted">Kaynak: Reklam beynine elle girilen veriler.</p>
+        <button class="btn secondary" id="reportBrain">Reklam beynini aç</button>
+      </section>
+      <section class="card">
+        <h2>Taslaklara göre planlanan bütçe</h2>
+        ${draftRows.length?reportBars(draftRows):'<p>Henüz planlanmış reklam bütçesi yok.</p>'}
+        <p class="muted">Günlük bütçe × gün sayısı. Bunlar taslak tutarlarıdır.</p>
+        <button class="btn secondary" id="reportAd">Reklam taslaklarını aç</button>
+      </section>
+    </div>
+    <section class="card section">
+      <h2>Haftalık içerik ilerlemesi</h2>
+      <p>${progress(c)}/7 görev</p>
+      <div class="bar" aria-hidden="true"><div style="width:${progress(c)/7*100}%"></div></div>
+      <button class="btn secondary section" id="mentorlink">Mentoru aç</button>
+    </section>`;
+  $('#reportBrain').onclick=()=>go('brain');
+  $('#reportAd').onclick=()=>go('ad');
+  $('#mentorlink').onclick=()=>go('mentor');
+}
+
+const experts=[['Jon Loomer','Geniş hedefleme ve farklı kreatif açıları','https://www.jonloomer.com/meta-ads-strategy-principles/'],['Andrew Foxwell','Test hipotezi ve kreatif çeşitliliği','https://www.foxwelldigital.com/blog/the-meta-creative-testing-frameworks-top-brands-use-in-2026'],['Dara Denney','Organik içeriklerden yaratıcı fikir ve açılış testi','https://www.youtube.com/watch?v=p4yXXdnCgWg'],['Nick Shackelford','Kreatif test hızı ve öğrenme döngüsü','https://motionapp.com/event/applying-dtc-principles-to-b2b-advertising/'],['Depesh Mandalia','Marka ve performans pazarlamasını birleştirme','https://adsignals.bpmmethod.com/'],['Ben Heath','Sonuç maliyeti ve kontrollü ölçekleme','https://viewrankai.com/tools/youtube-transcript/FyWyHJh_6Ng'],['Frederick Vallaeys','Doğru dönüşüm sinyali ve değer odaklı otomasyon','https://www.optmyzr.com/author/frederick-vallaeys/'],['Claude Hopkins','Ölçülebilir teklif ve kontrollü deney','https://books.google.com/books/about/Scientific_Advertising.html?id=yejoCwAAQBAJ'],['Eugene Schwartz','Müşterinin farkındalık seviyesine göre mesaj','https://usegavel.com/eugene-schwartz/five-levels-of-awareness'],['Avinash Kaushik','Atıf yerine artımsal etkiyi ölçme','https://www.measured.com/blog/avinash-kaushik-3-insights-on-data-puking-last-click-and-incrementality-centric-marketing/']];
+function decide(x){let {spend,orders,revenue,margin,target,days,budget,cap,tracked,ctr,oldctr,freq,oldcpa}=x;let cpa=orders?spend/orders:null,roas=spend?revenue/spend:null,profit=revenue*margin/100-spend,breakEven=margin>0?100/margin:null;let action='İzle ve veri topla',reason='Karar için daha fazla veri gerekiyor.',next=budget;const valid=[spend,orders,revenue,margin,target,days,budget,cap,ctr,oldctr,freq,oldcpa].every(n=>Number.isFinite(n)&&n>=0)&&margin<=100&&target>0&&cap>=budget&&Number.isInteger(orders)&&Number.isInteger(days)&&days>=1&&budget>0&&ctr<=100&&oldctr<=100&&(orders!==0||revenue===0);if(!valid)return {action:'Verileri düzelt',reason:'Süre, siparişle eşleşen gelir, oran ve bütçe sınırlarını kontrol edin.',next:budget,valid:false};if(!tracked){action='Ölçümü doğrula';reason='Sipariş ve gelir verisi doğrulanmadan harcama kararı verme.'}else if(!spend){action='Test planı oluştur';reason='Henüz harcama yok. Farklı mesaj ve formatları test et.'}else if(orders===0&&spend>=target*3&&days>=3){action='Durdurmayı değerlendir';reason='Hedef CPA değerinin üç katı harcanmış, doğrulanmış sipariş yok.'}else if(days<3||orders<5){reason='Örneklem küçük veya dönüşümler gecikmiş olabilir. Atıf süresini kontrol et.'}else if(oldctr>0&&ctr<oldctr*.75&&freq>=3&&oldcpa>0&&cpa>oldcpa*1.2){action='Kreatifi yenile';reason='Tıklama oranı düşüyor, sıklık ve CPA artıyor. Yorgunluk ihtimalini test et.'}else if(cpa>target||profit<0){action='Optimize et';reason='Hedef maliyet veya katkı kârı karşılanmıyor. Teklif, ödeme akışı ve kreatifi incele.'}else if(cpa<=target*.85&&profit>0&&orders>=10&&days>=7){next=Math.max(budget,Math.min(cap,Math.floor(budget*110+1e-8)/100));action=next>budget?'Kontrollü büyüt':'Bütçe sınırında tut';
+reason=next>budget?'Hedef CPA ve katkı kârı uygun. Artıştan sonra aynı atıf penceresiyle yeniden değerlendirin.':'Günlük üst sınır artışa izin vermiyor.'}else{action='Mevcut bütçeyi koru';reason='Sonuçları izlemeye devam et; gereksiz müdahale yapma.'}return {action,reason,next,cpa,roas,profit,breakEven,verified:tracked,valid:true}}
+function brain(){let c=client();let fields=[['spend','Ölçüm dönemindeki harcama (TL)',1000],['orders','Doğrulanmış sipariş',10],['revenue','Bu siparişlerin net geliri (TL)',5500],['margin','Reklam öncesi katkı marjı (%)',35],['target','Hedef sipariş maliyeti (TL)',120],['days','Veri süresi (gün)',7],['budget','Mevcut günlük bütçe (TL)',300],['cap','İzin verilen günlük üst sınır (TL)',400],['ctr','Güncel bağlantı CTR (%)',1.5],['oldctr','Önceki dönem bağlantı CTR (%)',1.7],['freq','Güncel sıklık',2],['oldcpa','Önceki dönem CPA (TL)',100]];let stored=c.brainInputs||{};$('#app').innerHTML=header('AI Reklam Beyni','10 uzmanın yayımlanmış yaklaşımlarından ilham alan açıklanabilir karar motoru.')+`<div class="notice">Demo: Manuel veri ile çalışan kural motoru. Meta verisine bağlı değildir. Hiçbir reklamı yayınlamaz veya bütçeyi değiştirmez. Eşikler AjansPilot varsayımlarıdır, uzmanların birebir kuralları değildir.</div><div class="grid two section"><div class="card"><h2>Performans verileri</h2><form id="brainform">${fields.map(([k,l,v])=>`<label for="br_${k}">${l}</label><input required type="number" min="0" step="any" id="br_${k}" value="${esc(stored[k]??v)}">`).join('')}<label><input id="br_tracked" type="checkbox" ${stored.tracked?'checked':''} style="width:auto"> Sipariş, gelir ve atıf verilerini doğruladım</label><button class="btn" type="submit">Reklamı değerlendir</button></form></div><div class="card"><h2>Karar merkezi</h2><div id="br_result"><p>Örnek değerleri kendi verilerinle değiştir ve değerlendir.</p></div><h3>Yaratıcı test planı</h3><p>${esc(c.product||'Ürün')} için üç ayrı hipotez: ürün gösterimi, gerçek müşteri deneyimi (izinli), fiyat ve teklif. Her test için başarı ölçütü ve tek değişken belirle. Farkındalık seviyesine göre eğitim, karşılaştırma veya teklif mesajı hazırla.</p><h3>Mentor görevi</h3><p>Bu hafta üç farklı açılış cümlesi dene, yakın çekim ürün videosu hazırla, gerçek siparişlerle sonuçları karşılaştır. Keşfet veya satış garantisi yoktur.</p></div></div><div class="card section"><h2>Strateji kütüphanesi</h2>${experts.map(([n,d,u])=>`<p><strong>${n}</strong> · ${d} <a href="${u}" target="_blank" rel="noopener noreferrer">Kaynak</a></p>`).join('')}</div>`;$('#brainform').onsubmit=e=>{e.preventDefault();let x=Object.fromEntries(fields.map(([k])=>[k,Number($('#br_'+k).value)]));x.tracked=$('#br_tracked').checked;let r=decide(x);if(r.valid){c.brainInputs=x;if(r.verified)c.latestDecision={action:r.action,reason:r.reason};else delete c.latestDecision;save()}let fmt=n=>n==null?'—':money(n);$('#br_result').innerHTML=`<h2>${esc(r.action)}</h2><p>${esc(r.reason)}</p>${r.valid&&r.verified?`<p>CPA: <b>${fmt(r.cpa)}</b></p><p>ROAS: <b>${r.roas==null?'—':r.roas.toFixed(2)+'x'}</b></p><p>Reklam sonrası tahmini katkı: <b>${fmt(r.profit)}</b></p><p>Başabaş ROAS: ${r.breakEven==null?'—':r.breakEven.toFixed(2)+'x'}</p><p>Önerilen günlük bütçe: <b>${fmt(r.next)}</b></p><p>Bu yalnızca öneridir; değişiklik için insan onayı gerekir.</p>`:''}`};}
+
+function restore(data){
+  if(!data||!Array.isArray(data.clients)) return JSON.parse(JSON.stringify(seed));
+  const clients=data.clients.filter(c=>c&&typeof c.id==='string'&&typeof c.name==='string').map(c=>({
+    ...seed.clients[0],...c,
+    price:Number.isFinite(Number(c.price))&&Number(c.price)>=0?Number(c.price):0,
+    color:/^#[0-9a-f]{6}$/i.test(c.color)?c.color:'#6551cc',
+    done:c.done&&typeof c.done==='object'&&!Array.isArray(c.done)?c.done:{},
+    checks:Array.isArray(c.checks)?c.checks:[],
+    audience:typeof c.audience==='string'?c.audience:'',
+    city:typeof c.city==='string'?c.city:'',
+    goal:({'WhatsApp siparişi':'WhatsApp mesajı','İnternet sitesi satışı':'Web sitesi ziyareti / satış'})[c.goal]||(GOALS.includes(c.goal)?c.goal:GOALS[0]),
+    posts:Array.isArray(c.posts)?c.posts:[],
+    ads:Array.isArray(c.ads)?c.ads:[]
+  }));
+  // Rename the built-in sample in older browser data without changing real client profiles.
+  const sample=clients.find(c=>c.id==='demo');
+  const oldBrand=['Koca','vezir'].join('');
+  const oldName=new RegExp(oldBrand+'(?:[ _-]*Peynir)?|Koca[ _-]+vezir(?:[ _-]*Peynir)?','gi');
+  const clean=text=>typeof text==='string'?text.replace(oldName,(match,offset)=>{
+    return text[offset-1]==='#'?'OrnekIsletme':seed.clients[0].name;
+  }):text;
+  if(sample&&sample.sector==='Peynir ve süt ürünleri'){
+    sample.sector='';
+    if(sample.product==='Yayık tereyağı')sample.product='';
+    if(sample.color==='#643e28')sample.color='#245bdf';
+  }
+  if(sample&&sample.name==='Örnek İşletme')sample.name='İşletmem';
+  if(sample){
+    sample.name=clean(sample.name);
+    sample.posts=sample.posts.map(post=>({...post,name:clean(post.name),caption:clean(post.caption)}));
+    sample.ads=sample.ads.map(ad=>({...ad,name:clean(ad.name)}));
+  }
+  return clients.length?{...data,clients}:restore(null);
+}
+
+function download(blob,name){
+  const url=URL.createObjectURL(blob);
+  const anchor=document.createElement('a');
+  anchor.href=url;
+  anchor.download=name;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+}
+
+function roundedPath(ctx,x,y,w,h,r){
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+
+function postCaption(c,name,offer,angle){
+  const hooks={
+    'Tanıtım':name+' ile tanışın.',
+    'Kampanya':offer?offer+' · Kaçırmayın!':name+' için özel fırsat!',
+    'Etkileşim':name+' hakkında en çok neyi merak ediyorsunuz?',
+    'Bilgilendirme':name+' hakkında bilmeniz gerekenler 👇'
+  };
+  const cta=angle==='Etkileşim'?'Sorularınızı yorumlarda paylaşın.':ctaText(c)+'.';
+  const tags=[...new Set([c.name,name,c.city].map(tagify))].filter(t=>t.length>2);
+  const up=t=>t.charAt(0).toLocaleUpperCase('tr-TR')+t.slice(1);
+  return [up(hooks[angle]||hooks['Tanıtım']),offer&&angle!=='Kampanya'?offer:'',c.city?'📍 '+c.city:'',cta,tags.join(' ')].filter(Boolean).join('\n\n');
+}
+
+// ── SEO ve web sitesi ─────────────────────────────────────────────────────
+function seo(){
+  const c=client(),s=sec(c),n=c.product||'hizmetiniz',city=c.city||'';
+  const kws=[...new Set(s.kw.map(k=>k.replace('{city}',city).replace('{offer}',n).replace(/\s+/g,' ').trim()))];
+  const topics=[...s.faq,...s.ideas.slice(0,3)];
+  const checks=['Google İşletme Profili açık ve güncel','Google Search Console’a site eklendi','Her sayfanın başlığı ve açıklaması var','Site telefonda hızlı açılıyor','Adres, telefon ve çalışma saatleri sitede yazıyor','Ayda en az 2 yeni yazı yayınlanıyor'];
+  c.seoPosts=Array.isArray(c.seoPosts)?c.seoPosts:[];
+  $('#app').innerHTML=header('SEO ve web sitesi','Sitenizi kaydedin, Google için yazı hazırlayın ve SEO kontrol listesini takip edin.')+`<div class="grid two section"><div class="card"><h2>Web siteniz</h2><form id="siteForm"><label for="sw">Web sitesi adresi</label><input id="sw" type="url" maxlength="200" placeholder="https://ornek.com" value="${esc(c.website)}"><label for="sp">Site altyapısı</label><select id="sp">${['WordPress','Wix','Shopify','Ticimax / IdeaSoft / T-Soft','Diğer'].map(x=>`<option ${x===c.sitePlatform?'selected':''}>${x}</option>`).join('')}</select><button class="btn section" type="submit">Siteyi kaydet</button></form><p id="siteStatus" class="muted">${c.website?'✓ Kayıtlı: '+esc(c.website):'Henüz site kaydedilmedi.'}</p><div class="notice">Otomatik yayın: Yazıların sitenize kendiliğinden gitmesi için site bağlantısı ve sunucu gerekir; hesap sistemi kurulunca eklenecek. Şimdilik yazıyı kopyalayıp sitenize yapıştırın.</div><h3>SEO kontrol listesi</h3>${checks.map((t,i)=>`<label><input type="checkbox" data-seo="${i}" ${(c.seoChecks||[]).includes(i)?'checked':''}> ${t}</label>`).join('')}<p id="seoScore">${(c.seoChecks||[]).length}/${checks.length} tamamlandı</p></div><div class="card"><h2>SEO yazısı hazırla</h2><label for="st">Konu</label><select id="st">${topics.map(t=>`<option>${esc(t)}</option>`).join('')}</select><label for="sk">Anahtar kelime</label><select id="sk">${kws.map(k=>`<option>${esc(k)}</option>`).join('')}</select><button class="btn section" id="seoGen">Yazıyı hazırla</button><pre id="seoOut" aria-live="polite"></pre><div class="line"><button class="btn secondary" id="seoCopy">Kopyala</button><button class="btn secondary" id="seoSave">Kaydet</button></div><h3 class="section">Kaydedilen yazılar</h3><div id="seoList"></div></div></div>`;
+  const list=()=>{$('#seoList').innerHTML=c.seoPosts.length?c.seoPosts.map((p,i)=>`<div class="task"><div><strong>${esc(p.title)}</strong><span class="muted">${esc(p.date)}</span> <button class="linkbtn" data-seopost="${i}">Aç</button></div></div>`).reverse().join(''):'<p>Henüz yazı yok.</p>'};
+  list();
+  $('#seoList').onclick=e=>{const b=e.target.closest('[data-seopost]');if(b)$('#seoOut').textContent=c.seoPosts[Number(b.dataset.seopost)].text};
+  $('#siteForm').onsubmit=e=>{e.preventDefault();c.website=$('#sw').value.trim();c.sitePlatform=$('#sp').value;if(save()){$('#siteStatus').textContent=c.website?'✓ Kayıtlı: '+c.website:'Site adresi silindi.';toast('Site bilgileri kaydedildi.')}};
+  document.querySelectorAll('[data-seo]').forEach(el=>el.onchange=()=>{c.seoChecks=Array.from(document.querySelectorAll('[data-seo]:checked'),x=>Number(x.dataset.seo));save();$('#seoScore').textContent=c.seoChecks.length+'/'+checks.length+' tamamlandı'});
+  let current=null;
+  $('#seoGen').onclick=()=>{
+    const t=$('#st').value,k=$('#sk').value,plain=t.replace(/\?$/,'');
+    const title=(plain+' | '+c.name).slice(0,65);
+    const desc=(c.name+(city?' ('+city+')':'')+': '+plain.toLocaleLowerCase('tr-TR')+' hakkında bilmeniz gerekenler. '+ctaText(c)+'.').slice(0,155);
+    const slug=plain.toLocaleLowerCase('tr-TR').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+    const text=`Sayfa başlığı: ${title}\nMeta açıklama: ${desc}\nAdres: /${slug}\nAnahtar kelime: ${k}\n\n# ${t}\n\n${k} arayanlar için ${c.name} olarak bu konuyu sade bir dille anlatıyoruz.\n\n## Kısa cevap\n[2–3 cümleyle net cevabı yazın.]\n\n## Adım adım\n1. ...\n2. ...\n3. ...\n\n## Neden ${c.name}?\n[Deneyiminizi, ekibinizi ve farkınızı yazın.]\n\n## Sık sorulan sorular\n${s.faq.filter(q=>q!==t).map(q=>'### '+q+'\n[Kısa cevap]').join('\n\n')}\n\n${ctaText(c)}.${c.website?' '+c.website:''}\n\nİpucu: Anahtar kelimeyi başlıkta, ilk paragrafta ve bir ara başlıkta kullanın. En az 600 kelime yazın.`;
+    current={title,text,date:new Date().toLocaleDateString('tr-TR')};
+    $('#seoOut').textContent=text;
+  };
+  $('#seoCopy').onclick=async()=>{const t=$('#seoOut').textContent;if(!t)return toast('Önce yazıyı hazırlayın.');try{await navigator.clipboard.writeText(t);toast('Yazı kopyalandı.')}catch{toast('Kopyalanamadı; metni seçip kopyalayın.')}};
+  $('#seoSave').onclick=()=>{if(!current)return toast('Önce yazıyı hazırlayın.');c.seoPosts.push(current);current=null;if(save()){list();toast('Yazı kaydedildi.')}};
+}
+
+// ── Sanal asistan ─────────────────────────────────────────────────────────
+const TOPICS=[['Reklam ver','ad'],['Post hazırla','post'],['SEO','seo'],['İçerik planı','mentor'],['Hesap bağlantısı','connect']];
+function answer(q){
+  const t=q.toLocaleLowerCase('tr-TR'),c=client(),s=sec(c),has=(...w)=>w.some(x=>t.includes(x));
+  if(has('merhaba','selam','iyi günler'))return ['Merhaba! Ne yapmak istersiniz?',TOPICS];
+  if(has('şifre','giriş','çıkış','oturum'))return ['Şifrenizi unuttuysanız giriş ekranındaki "Şifremi unuttum" bağlantısını kullanın. Çıkış yapsanız da e-posta adresiniz bu cihazda hatırlanır.',[]];
+  if(has('reklam','yayınla','kampanya','ads'))return ['Reklamı şimdilik Meta Reklam Yöneticisi’nde yayınlıyorsunuz: "Reklam ver" ekranında taslağı hazırlayın, sonra "Meta’da yayınla" düğmesine basın. Reklam hesabında ödeme yöntemi yoksa veya Sayfa reklam hesabına bağlı değilse reklam verilemez.',[['Reklam ver','ad'],['Hesap bağlantısı','connect']]];
+  if(has('bağla','hesap','instagram','facebook','izin','portföy'))return ['Hesap bağlantısı ekranında Meta kurulum adımlarını izleyin ve reklam hesabı, sayfa ve Instagram bilgilerinizi kaydedin.',[['Hesap bağlantısı','connect']]];
+  if(has('seo','google','web','site','arama motoru'))return ['SEO ekranında sitenizi kaydedin, sektörünüze uygun yazıyı tek tıkla hazırlayın ve kontrol listesini tamamlayın.',[['SEO ve site','seo']]];
+  if(has('video','reels','içerik','paylaş','fikir','mentor','ne çek'))return ['Bugün için fikir: '+s.ideas[(new Date().getDay()+6)%7]+'. Haftalık planın tamamı Dijital mentor ekranında.',[['Dijital mentor','mentor']]];
+  if(has('post','gönderi','tasarım','görsel','hikâye','hikaye'))return ['Post hazırla ekranında başlık ve teklifinizi yazın, fotoğraf ekleyin; tasarım ve açıklama otomatik hazırlanır.',[['Post hazırla','post']]];
+  if(has('bütçe','para','ne kadar','harca','tl'))return ['Küçük başlayın: 7 gün boyunca sabit günlük bütçeyle iki farklı görsel test edin, sonra iyi çalışana bütçe verin.',[['AI strateji','strategy']]];
+  if(has('rapor','sonuç','roas','cpa','performans','analiz'))return ['Reklam sonuçlarınızı Reklam beynine girin; ne yapmanız gerektiğini ve raporu gösterir.',[['Reklam beyni','brain'],['Raporlar','reports']]];
+  if(has('müşteri','işletme ekle','yeni işletme'))return ['Yeni işletmeyi Müşteriler ekranından ekleyebilir veya düzenleyebilirsiniz.',[['Müşteriler','clients']]];
+  if(has('hedef kitle','kitle'))return ['Ulaşmak istediğiniz kişileri Hedef Kitleler ekranında tanımlayın.',[['Hedef Kitleler','audiences']]];
+  return ['Bunu tam anlayamadım. Şu konulardan birini seçebilirsiniz:',TOPICS];
+}
+function initAssistant(){
+  if($('#assist'))return;
+  const wrap=document.createElement('div');
+  wrap.id='assist';
+  wrap.innerHTML=`<button class="assist-btn" id="assistBtn" type="button" aria-expanded="false" aria-controls="assistPanel">💬 Asistan</button><section class="assist-panel" id="assistPanel" hidden aria-label="Sanal asistan"><div class="assist-head"><strong>AjansPilot Asistan</strong><button type="button" class="linkbtn" id="assistClose" aria-label="Asistanı kapat">✕</button></div><div class="assist-log" id="assistLog" aria-live="polite"></div><form id="assistForm" class="assist-form"><input id="assistIn" placeholder="Sorunuzu yazın…" autocomplete="off" maxlength="300" aria-label="Mesajınız"><button class="btn" type="submit">Gönder</button></form><p class="assist-note">Hazır yanıtlarla çalışır.</p></section>`;
+  document.body.append(wrap);
+  const log=$('#assistLog');
+  const add=(who,text,actions=[])=>{const m=document.createElement('div');m.className='msg '+who;m.textContent=text;if(actions.length){const row=document.createElement('div');row.className='line';actions.forEach(([label,route])=>{const b=document.createElement('button');b.type='button';b.className='btn secondary';b.textContent=label;b.onclick=()=>go(route);row.append(b)});m.append(row)}log.append(m);log.scrollTop=log.scrollHeight};
+  $('#assistBtn').onclick=()=>{const p=$('#assistPanel');p.hidden=!p.hidden;$('#assistBtn').setAttribute('aria-expanded',String(!p.hidden));if(!p.hidden){if(!log.children.length)add('bot','Merhaba! Reklam, post, SEO, içerik planı veya hesap bağlantısı hakkında sorabilirsiniz.',TOPICS);$('#assistIn').focus()}};
+  $('#assistClose').onclick=()=>$('#assistBtn').click();
+  $('#assistForm').onsubmit=e=>{e.preventDefault();const q=$('#assistIn').value.trim();if(!q)return;$('#assistIn').value='';add('me',q);const [text,acts]=answer(q);setTimeout(()=>add('bot',text,acts),250)};
+}
+
+// ── Hesap, giriş ve bulut kaydı ──────────────────────────────────────────
+function scheduleSync(){
+  cloud.pending=true;
+  clearTimeout(cloud.timer);
+  cloud.timer=setTimeout(syncNow,700);
+}
+async function syncNow(){
+  if(!cloud.user)return true;
+  clearTimeout(cloud.timer);
+  cloud.pending=false;
+  const {error}=await cloud.sb.from('workspaces').upsert({user_id:cloud.user.id,data:state,updated_at:new Date().toISOString()});
+  if(error){
+    cloud.pending=true;
+    toast('Değişiklikler sunucuya kaydedilemedi. İnternet bağlantınızı kontrol edin.');
+    return false;
+  }
+  return true;
+}
+window.addEventListener('beforeunload',event=>{
+  if(cloud.pending){syncNow();event.preventDefault();event.returnValue='';}
+});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&cloud.pending)syncNow()});
+
+function authError(error){
+  const m=String(error?.message||error||'');
+  if(/invalid login credentials/i.test(m))return 'E-posta veya şifre hatalı.';
+  if(/email not confirmed/i.test(m))return 'E-posta adresiniz henüz doğrulanmadı. Gelen kutunuzdaki bağlantıya tıklayın.';
+  if(/already registered|already been registered/i.test(m))return 'Bu e-posta ile kayıtlı bir hesap var. Giriş yapın veya şifrenizi sıfırlayın.';
+  if(/rate limit|too many/i.test(m))return 'Çok fazla deneme yapıldı. Birkaç dakika sonra tekrar deneyin.';
+  if(/password should be|weak password/i.test(m))return 'Şifre çok zayıf. En az 8 karakter, harf ve rakam kullanın.';
+  if(/failed to fetch|network/i.test(m))return 'Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.';
+  return 'İşlem tamamlanamadı: '+m;
+}
+
+function showAuth(mode,message,kind='err'){
+  document.body.classList.add('locked');
+  const box=$('#auth');
+  box.hidden=false;
+  const titles={login:'Giriş yap',signup:'Hesap oluştur',forgot:'Şifremi unuttum',newpass:'Yeni şifre belirle',loading:'Yükleniyor'};
+  const email=`<label for="authEmail">E-posta</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254">`;
+  const forms={
+    login:`${email}<label for="authPass">Şifre</label><input id="authPass" type="password" autocomplete="current-password" required><button class="btn" type="submit">Giriş yap</button>`,
+    signup:`${email}<label for="authPass">Şifre</label><input id="authPass" type="password" autocomplete="new-password" minlength="8" required aria-describedby="passHint"><p id="passHint" class="muted">En az 8 karakter.</p><label for="authPass2">Şifre (tekrar)</label><input id="authPass2" type="password" autocomplete="new-password" minlength="8" required><button class="btn" type="submit">Hesabımı oluştur</button>`,
+    forgot:`<p>Hesabınızın e-posta adresini yazın; şifre sıfırlama bağlantısı gönderelim.</p>${email}<button class="btn" type="submit">Bağlantı gönder</button>`,
+    newpass:`<label for="authPass">Yeni şifre</label><input id="authPass" type="password" autocomplete="new-password" minlength="8" required><label for="authPass2">Yeni şifre (tekrar)</label><input id="authPass2" type="password" autocomplete="new-password" minlength="8" required><button class="btn" type="submit">Şifreyi kaydet</button>`,
+    loading:'<p>Hesabınız kontrol ediliyor…</p>'
+  };
+  const links={
+    login:'<button type="button" class="linkbtn" data-auth="signup">Hesabın yok mu? Kayıt ol</button><button type="button" class="linkbtn" data-auth="forgot">Şifremi unuttum</button>',
+    signup:'<button type="button" class="linkbtn" data-auth="login">Zaten hesabım var</button>',
+    forgot:'<button type="button" class="linkbtn" data-auth="login">Girişe dön</button>',
+    newpass:'',loading:''
+  };
+  box.innerHTML=`<div class="auth-card"><div class="logo">AjansPilot<span style="color:var(--blue)">.</span><small>AI PAZARLAMA STÜDYOSU</small></div><h1>${titles[mode]}</h1><form id="authForm" novalidate>${forms[mode]}</form><div id="authMsg" role="alert" ${message?`class="auth-msg ${kind}"`:'hidden'}>${message?esc(message):''}</div><div class="auth-links">${links[mode]}</div></div>`;
+  box.querySelectorAll('[data-auth]').forEach(b=>b.onclick=()=>showAuth(b.dataset.auth));
+  const remembered=localStorage.getItem('ajanspilot-last-email');
+  if(remembered&&$('#authEmail'))$('#authEmail').value=remembered;
+  const first=[...box.querySelectorAll('input')].find(i=>!i.value);
+  if(first)first.focus();
+  const form=$('#authForm');
+  form.onsubmit=async event=>{
+    event.preventDefault();
+    const msg=(text,k='err')=>{const el=$('#authMsg');el.hidden=false;el.className='auth-msg '+k;el.textContent=text;};
+    if(!form.checkValidity()){
+      const bad=form.querySelector(':invalid');
+      bad.focus();
+      return msg(bad.type==='email'?'Geçerli bir e-posta adresi yazın.':bad.minLength>0&&bad.value?'Şifre en az 8 karakter olmalı.':'Lütfen tüm alanları doldurun.');
+    }
+    const button=form.querySelector('button[type=submit]');
+    const label=button.textContent;
+    button.disabled=true;button.textContent='Lütfen bekleyin…';
+    try{
+      const mail=$('#authEmail')?.value.trim();
+      const pass=$('#authPass')?.value;
+      if(mode==='signup'||mode==='newpass'){
+        if(pass.length<8)return msg('Şifre en az 8 karakter olmalı.');
+        if(pass!==$('#authPass2').value)return msg('Şifreler aynı değil.');
+      }
+      if(mode==='login'){
+        const {data,error}=await cloud.sb.auth.signInWithPassword({email:mail,password:pass});
+        if(error)return msg(authError(error));
+        await enter(data.user);
+      }else if(mode==='signup'){
+        const {data,error}=await cloud.sb.auth.signUp({email:mail,password:pass,options:{emailRedirectTo:location.origin+location.pathname}});
+        if(error)return msg(authError(error));
+        if(data.session)await enter(data.user);
+        else showAuth('login','Hesabınız oluşturuldu. '+mail+' adresine gönderdiğimiz bağlantıya tıklayarak e-postanızı doğrulayın, sonra giriş yapın.','ok');
+      }else if(mode==='forgot'){
+        const {error}=await cloud.sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname});
+        if(error)return msg(authError(error));
+        msg('Bu e-posta ile kayıtlı bir hesap varsa sıfırlama bağlantısı gönderildi. Gelen kutunuzu (ve gereksiz klasörünü) kontrol edin.','ok');
+      }else if(mode==='newpass'){
+        const {data,error}=await cloud.sb.auth.updateUser({password:pass});
+        if(error)return msg(authError(error));
+        toast('Şifreniz güncellendi.');
+        await enter(data.user);
+      }
+    }catch(error){
+      msg(authError(error));
+    }finally{
+      if(button.isConnected){button.disabled=false;button.textContent=label;}
+    }
+  };
+}
+
+function hasRealData(data){
+  return Boolean(data&&Array.isArray(data.clients)&&data.clients.some(c=>c&&(c.id!=='demo'||c.posts?.length||c.ads?.length)));
+}
+
+async function enter(user){
+  try{if(user?.email)localStorage.setItem('ajanspilot-last-email',user.email)}catch{}
+  showAuth('loading');
+  const {data,error}=await cloud.sb.from('workspaces').select('data').eq('user_id',user.id).maybeSingle();
+  if(error){
+    await cloud.sb.auth.signOut();
+    return showAuth('login','Verileriniz yüklenemedi. Supabase kurulum SQL’inin çalıştırıldığından emin olun. ('+error.message+')');
+  }
+  cloud.user=user;
+  if(data&&data.data){
+    state=restore(data.data);
+  }else{
+    let legacy=null;
+    try{legacy=JSON.parse(localStorage.getItem('ajanspilot-v1'))}catch{}
+    const importLegacy=hasRealData(legacy)&&confirm('Bu tarayıcıda daha önce kaydedilmiş AjansPilot verileri var. Yeni hesabınıza aktarılsın mı?');
+    state=restore(importLegacy?legacy:null);
+    await syncNow();
+  }
+  $('#auth').hidden=true;
+  $('#auth').innerHTML='';
+  document.body.classList.remove('locked');
+  $('#account').hidden=false;
+  $('#accountEmail').textContent=user.email||'';
+  $('#footInfo').textContent='Sürüm 4.0';
+  $('#storageBanner').textContent='Verileriniz hesabınızda saklanır. Gerçek reklam yayınlanmaz.';
+  startApp();
+}
+
+function startApp(){
+  cloud.started=true;
+  initAssistant();
+  page=routeFromHash();
+  render();
+}
+
+$('#logout').onclick=async()=>{
+  if(cloud.pending&&!(await syncNow())&&!confirm('Son değişiklikler kaydedilemedi. Yine de çıkış yapılsın mı?'))return;
+  await cloud.sb.auth.signOut();
+  history.replaceState(null,'',location.pathname);
+  location.reload();
+};
+
+function loadScript(src){
+  return new Promise((resolve,reject)=>{
+    const tag=document.createElement('script');
+    tag.src=src;tag.onload=resolve;tag.onerror=reject;
+    document.head.append(tag);
+  });
+}
+
+async function boot(){
+  if(!cloud.on){startApp();return;}
+  // Supabase e-posta bağlantıları adres çubuğuna #access_token=… veya #error=… ekler.
+  const hash=new URLSearchParams(location.hash.slice(1));
+  const recovering=hash.get('type')==='recovery';
+  const linkError=hash.get('error_description');
+  showAuth('loading');
+  try{
+    await loadScript('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+  }catch{
+    return showAuth('login','Giriş servisine ulaşılamadı. İnternet bağlantınızı kontrol edip sayfayı yenileyin.');
+  }
+  let session=null;
+  try{
+    cloud.sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    ({data:{session}}=await cloud.sb.auth.getSession());
+  }catch{
+    return showAuth('login','Giriş servisi başlatılamadı. Sayfayı yenileyin; sorun sürerse Supabase ayarlarını kontrol edin.');
+  }
+  if(hash.has('access_token')||hash.has('error'))history.replaceState(null,'',location.pathname);
+  if(linkError)return showAuth('login','Bağlantı geçersiz veya süresi dolmuş. Tekrar deneyin. ('+linkError+')');
+  if(session&&recovering)return showAuth('newpass');
+  if(session)return enter(session.user);
+  showAuth('login');
+}
+
+boot();
+</script></body></html>
