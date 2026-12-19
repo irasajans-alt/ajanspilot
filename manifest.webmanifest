@@ -1,0 +1,15 @@
+{
+  "name": "AjansPilot",
+  "short_name": "AjansPilot",
+  "description": "Yapay zekâ destekli pazarlama stüdyosu",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#090e17",
+  "theme_color": "#0b111c",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
