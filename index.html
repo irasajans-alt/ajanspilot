@@ -111,53 +111,47 @@ body.locked #assist{display:none}
 .account .btn{min-height:38px;padding:8px 12px;font-size:13px}
 nav button{overflow-wrap:normal;word-break:normal;hyphens:manual}
 
-/* Parlama efektleri */
-:root{--g1:#2ee6a6;--g2:#3b82f6;--g3:#a855f7}
-aside{background:radial-gradient(120% 60% at 0% 0%,#1d5a4a 0%,transparent 60%),radial-gradient(90% 50% at 100% 100%,#24305e 0%,transparent 65%),#0d211c;box-shadow:1px 0 0 #2ee6a633,8px 0 40px #2ee6a614}
-.logo{background:linear-gradient(90deg,#fff,#9ff5d4 55%,#8fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px #2ee6a655)}
-.logo small{-webkit-text-fill-color:#94b9ac}
-nav button{position:relative;transition:background .2s,color .2s,box-shadow .2s}
-nav button:hover{background:#ffffff10;box-shadow:inset 0 0 0 1px #2ee6a640}
-nav button.active{background:linear-gradient(90deg,#2ee6a62e,#3b82f61f);box-shadow:inset 0 0 0 1px #2ee6a666,0 0 18px #2ee6a633;color:#fff}
-nav button.active::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:3px;border-radius:3px;background:var(--g1);box-shadow:0 0 10px var(--g1),0 0 20px var(--g1)}
-.hero{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#0f3a30,#13294d 60%,#2a1650);box-shadow:0 18px 50px -18px #2ee6a666,inset 0 0 0 1px #ffffff1a}
-.hero::before,.hero::after{content:"";position:absolute;z-index:-1;border-radius:50%;filter:blur(55px);opacity:.7;pointer-events:none}
-.hero::before{width:340px;height:340px;background:var(--g1);top:-150px;right:-60px;animation:glowA 9s ease-in-out infinite alternate}
-.hero::after{width:300px;height:300px;background:var(--g3);bottom:-170px;left:22%;opacity:.45;animation:glowB 11s ease-in-out infinite alternate}
-.card{transition:border-color .25s,box-shadow .25s,transform .25s}
-.card:hover{border-color:#2ee6a688;box-shadow:0 0 0 1px #2ee6a633,0 12px 34px -12px #2ee6a666}
-.btn{background:linear-gradient(135deg,#17a877,#1f6fd6);box-shadow:0 6px 22px -8px #2ee6a6aa,inset 0 1px 0 #ffffff40;transition:box-shadow .2s,transform .2s,filter .2s;position:relative;overflow:hidden}
-.btn:hover{background:linear-gradient(135deg,#17a877,#1f6fd6);filter:brightness(1.08);box-shadow:0 8px 30px -6px #2ee6a6cc,0 0 0 1px #2ee6a666;transform:translateY(-1px)}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffff55 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s;pointer-events:none}
-.btn:hover::after{transform:translateX(120%)}
-.btn.secondary{background:#e7efe9;box-shadow:none}.btn.secondary:hover{background:#d5e6da;box-shadow:0 0 0 1px #2ee6a655,0 0 16px #2ee6a633}
-.btn.danger{background:#fbe9e6;box-shadow:none}.btn.danger:hover{background:#f7d2cc}
-.btn.secondary::after,.btn.danger::after{display:none}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--g1);box-shadow:0 0 0 3px #2ee6a633,0 0 18px #2ee6a633}
-.stat{background:linear-gradient(90deg,#0f8a63,#2563eb);-webkit-background-clip:text;background-clip:text;color:transparent}
-.bar div{background:linear-gradient(90deg,var(--g1),var(--g2));box-shadow:0 0 12px var(--g1)}
-.tag{box-shadow:inset 0 0 0 1px #2ee6a644}
-@keyframes glowA{to{transform:translate(-90px,60px) scale(1.15)}}
-@keyframes glowB{to{transform:translate(120px,-40px) scale(.9)}}
-@media (prefers-reduced-motion:reduce){.hero::before,.hero::after{animation:none}.btn::after{display:none}.card,.btn{transition:none}}
-
+/* Sade ve şık görünüm */
+:root{--accent:#2f6fde;--ok:#1f9d74}
+aside{background:#0b111c;box-shadow:none}
+.logo{color:#f3f6fb;letter-spacing:-.6px}
+.logo span{color:var(--ok)!important}
+nav button{transition:background .15s,color .15s}
+nav button:hover{background:#ffffff0d;box-shadow:none}
+nav button.active{background:#ffffff14;box-shadow:none;color:#fff}
+nav button[aria-current]{box-shadow:inset 2px 0 var(--ok)}
+.hero{background:#111a2b;border:1px solid var(--border);box-shadow:none}
+.hero h1{letter-spacing:-.8px}
+.hero .tag{background:transparent;border:1px solid #ffffff2e;color:#c9d6ea}
+.card{box-shadow:none;transition:border-color .15s}
+.card:hover,.card.action:hover{border-color:#3d5478;box-shadow:none;transform:none}
+.btn{background:var(--accent);box-shadow:none;transition:background .15s}
+.btn:hover{background:#2560c4;filter:none;transform:none;box-shadow:none}
+.btn.secondary{background:#1b2638;color:#dbe6f6}.btn.secondary:hover{background:#233149;box-shadow:none}
+.hero .btn{background:#f3f6fb;color:#111a2b}.hero .btn:hover{background:#fff}
+.hero .btn.secondary{background:transparent;border:1px solid #ffffff38;color:#f3f6fb}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px #2f6fde33}
+.stat{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar div,.steps .on{background:var(--ok);box-shadow:none}
+.tag{box-shadow:none;letter-spacing:.4px}
+.assist-btn{box-shadow:0 4px 14px #0005}
 /* Gündüz modu */
 .nav-more{color:var(--muted)!important;font-weight:600;opacity:.85}
 .theme-btn{min-height:40px;padding:8px 14px;white-space:nowrap}
 header select{width:auto}
 html.light{color-scheme:light;--border:#dfe3ec;--surface:#ffffff;--ink:#17203a;--muted:#5b6782;--blue:#1d5fd1}
 html.light body{background:#f3f6fb;color:var(--ink)}
-html.light aside{background:#ffffff;border-right:1px solid var(--border);box-shadow:8px 0 30px #2ee6a612}
-html.light .logo{background:linear-gradient(90deg,#0b6b4f,#1d5fd1);-webkit-background-clip:text;background-clip:text;filter:none}
-html.light .logo small{-webkit-text-fill-color:#6b7791}
+html.light aside{background:#fff;border-right:1px solid var(--border)}
+html.light .logo{color:#111a2b}
+html.light .logo small{color:#6b7791}
 html.light nav button{color:#4a5672}
 html.light nav button:hover{background:#eef3fb;color:#17203a}
-html.light nav button.active{background:linear-gradient(90deg,#2ee6a626,#3b82f61a);color:#0d2a24}
+html.light nav button.active{background:#eef2f8;color:#111a2b}
 html.light .foot{color:#6b7791}html.light .account span{color:#17203a}
-html.light .card{box-shadow:0 4px 18px #1a2a5010}
-html.light .tag,html.light .pill,html.light .btn.secondary{background:#e8eefb;color:#1f3f7a}
-html.light .btn.secondary:hover{background:#dbe5f8}
-html.light .hero,html.light .hero h1{color:#fff}html.light .hero p{color:#dbe6f7}html.light .hero .tag{background:#ffffff26;color:#fff}
+html.light .card{box-shadow:none}html.light .card:hover{border-color:#b9c4d6}
+html.light .tag,html.light .pill,html.light .btn.secondary{background:#eef2f8;color:#1f3a66}
+html.light .btn.secondary:hover{background:#e2e8f2}
+html.light .hero{background:#111a2b;border-color:#111a2b}html.light .hero,html.light .hero h1{color:#fff}html.light .hero p{color:#c9d6ea}html.light .hero .tag{background:transparent;color:#c9d6ea}
 html.light .hero .btn{background:#fff;color:#142d57}
 html.light .hero .btn.secondary{background:#ffffff2e;color:#fff}
 html.light input,html.light select,html.light textarea{background:#fff;border-color:#cfd6e4;color:var(--ink)}
@@ -170,7 +164,7 @@ html.light .roadmap .now{background:#eaf2ff}
 html.light .toast{background:#17203a}
 html.light .auth-msg.err{background:#fde8e8;color:#9b2c2c;border-color:#f3c4c4}
 html.light .auth-msg.ok{background:#e4f7ef;color:#11553f;border-color:#b5e6d1}
-@media(max-width:960px){html.light aside{border-right:0;border-bottom:1px solid var(--border)}}
+@media(max-width:960px){html.light aside{background:#fff;border-right:1px solid var(--border)}}
 </style></head><body><aside><div class="logo">AjansPilot<span style="color:#77d3a4">.</span><small>AI PAZARLAMA STÜDYOSU</small></div><nav id="nav" aria-label="Ana menü"></nav><div class="foot"><span id="footInfo">Sürüm 4.0 · Demo çalışma alanı</span><br>Gerçek reklam harcaması yapmaz.<div class="account" id="account" hidden><span id="accountEmail"></span><button class="btn secondary" id="logout" type="button">Çıkış yap</button></div></div></aside><main><header><div><span class="tag">ÇALIŞMA ALANI</span><p class="muted" style="margin:4px 0 0">İşletmenizi tek yerden yönetin.</p></div><div class="line"><button type="button" class="btn secondary theme-btn" id="themeBtn"></button><select id="switcher" aria-label="İşletme seç"></select></div></header><div class="demo-banner" id="storageBanner">Demo sürümü · Veriler tarayıcıda saklanır. Gerçek reklam yayınlanmaz.</div><div id="app" tabindex="-1"></div><noscript>AjansPilot için JavaScript’i etkinleştirin.</noscript></main><div id="auth" hidden></div><script>
 'use strict';
 // ── Supabase ayarları: Supabase panelinde Project Settings → API (Data API) sayfasından kopyalayın.
