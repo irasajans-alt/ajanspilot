@@ -183,7 +183,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEven
 window.addEventListener('appinstalled',()=>{installEvent=null;const b=document.getElementById('installBtn');if(b)b.hidden=true});
 document.addEventListener('click',async e=>{if(!e.target.closest('#installBtn')||!installEvent)return;installEvent.prompt();await installEvent.userChoice;installEvent=null;e.target.closest('#installBtn').hidden=true});
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-const GOOGLE_LOGIN=false; // Google girişi Supabase'de açılınca true yapın.
+const GOOGLE_LOGIN=true; // Google girişi Supabase'de açık.
 const SUPABASE_URL='https://psolkxazzvdwngakcanu.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_bh_LUse0pUZmjrNH4t_dag_tu43XVa4';
 const cloud={on:Boolean(SUPABASE_URL&&SUPABASE_ANON_KEY),sb:null,user:null,timer:null,pending:false,started:false};
